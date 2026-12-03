@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All-in-One Social Media Video Downloader Gratis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Navbar Sederhana -->
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="font-bold text-lg tracking-tight text-sky-400">
+        ⚡ VidSave<span class="text-white">Pro</span>
+      </div>
+      <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1 rounded-full">Gratis & Cepat</span>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-10">
+    
+    <!-- Menu Tab Platform -->
+    <div class="flex flex-wrap justify-center gap-2 mb-6" id="tabContainer">
+      <button onclick="pilihTab('twitter')" id="tab-twitter" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-sky-500 text-white shadow-lg shadow-sky-500/25">
+        X / Twitter
+      </button>
+      <button onclick="pilihTab('tiktok')" id="tab-tiktok" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+        TikTok
+      </button>
+      <button onclick="pilihTab('instagram')" id="tab-instagram" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+        Instagram
+      </button>
+      <button onclick="pilihTab('facebook')" id="tab-facebook" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+        Facebook
+      </button>
+      <button onclick="pilihTab('youtube')" id="tab-youtube" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+        YouTube
+      </button>
+    </div>
+
+    <!-- Kotak Downloader Utama -->
+    <div class="bg-slate-900 p-6 md:p-8 rounded-2xl shadow-2xl border border-slate-800">
+      <h1 id="judulHalaman" class="text-2xl md:text-3xl font-bold text-center mb-2">
+        Downloader Video X / Twitter
+      </h1>
+      <p id="subjudulHalaman" class="text-slate-400 text-sm text-center mb-6">
+        Unduh video dan GIF dari X / Twitter ke format MP4 kualitas HD gratis.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input 
+          type="text" 
+          id="urlInput" 
+          placeholder="https://x.com/username/status/..." 
+          class="flex-1 px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-700 focus:outline-none focus:border-sky-500 text-sm"
+        >
+        <button 
+          onclick="ambilVideo()" 
+          id="btnAmbil"
+          class="bg-sky-500 hover:bg-sky-600 font-semibold px-7 py-3.5 rounded-xl transition cursor-pointer shrink-0"
+        >
+          Ambil Video
+        </button>
+      </div>
+
+      <!-- Status Loading / Error -->
+      <div id="status" class="mt-4 text-center text-sm text-slate-300 hidden"></div>
+
+      <!-- Kotak Hasil -->
+      <div id="hasil" class="mt-6 hidden bg-slate-950 p-5 rounded-xl border border-slate-800 text-center">
+        <span id="badgePlatform" class="inline-block text-xs font-semibold uppercase tracking-wider bg-sky-500/20 text-sky-400 px-3 py-1 rounded-full mb-3"></span>
+        <img id="thumb" src="" alt="Thumbnail" class="w-full max-h-64 object-cover rounded-lg mb-4 hidden">
+        <p id="judul" class="text-sm font-medium mb-5 line-clamp-2 text-slate-200"></p>
+        <a 
+          id="linkDownload" 
+          href="#" 
+          class="inline-block w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 px-4 rounded-xl transition shadow-lg shadow-emerald-500/20"
+        >
+          ⬇ Download MP4 Sekarang
+        </a>
+      </div>
+    </div>
+
+    <!-- Bagian Konten SEO / Panduan (Berguna untuk Ranking Google & AdSense) -->
+    <section class="mt-12 bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 md:p-8 space-y-6 text-slate-300 text-sm leading-relaxed">
+      <div>
+        <h2 id="judulPanduan" class="text-lg font-bold text-white mb-2">Cara Download Video X / Twitter Online</h2>
+        <p id="deskripsiPanduan">
+          Alat ini memudahkan kamu menyimpan video favorit dari X (sebelumnya Twitter) langsung ke galeri HP atau komputer tanpa perlu install aplikasi tambahan.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4 pt-2">
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+          <div class="text-sky-400 font-bold mb-1">1. Salin Link</div>
+          <p class="text-xs text-slate-400">Buka aplikasi atau web media sosial, klik tombol Bagikan (Share), lalu pilih Salin Tautan.</p>
+        </div>
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+          <div class="text-sky-400 font-bold mb-1">2. Tempel URL</div>
+          <p class="text-xs text-slate-400">Pilih tab platform yang sesuai di atas, lalu tempel link pada kolom yang tersedia.</p>
+        </div>
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+          <div class="text-sky-400 font-bold mb-1">3. Unduh MP4</div>
+          <p class="text-xs text-slate-400">Klik tombol Ambil Video dan tekan Download MP4 untuk menyimpannya ke perangkatmu.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer & Disclaimer (Penting untuk Kepatuhan Kebijakan Iklan) -->
+  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500 px-4">
+    <p class="max-w-2xl mx-auto mb-2">
+      Disclaimer: Layanan ini tidak menyimpan file video maupun konten berhak cipta di server kami. Semua video diunduh langsung dari server CDN resmi masing-masing platform untuk penggunaan pribadi.
+    </p>
+    <p>&copy; 2026 VidSavePro. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Konfigurasi teks & warna untuk masing-masing tab medsos
+    const dataTab = {
+      twitter: {
+        judul: 'Downloader Video X / Twitter',
+        subjudul: 'Unduh video dan GIF dari X / Twitter ke format MP4 kualitas HD gratis.',
+        placeholder: 'https://x.com/username/status/...',
+        panduanJudul: 'Cara Download Video X / Twitter Online',
+        panduanTeks: 'Alat ini memudahkan kamu menyimpan video favorit dari X (sebelumnya Twitter) langsung ke galeri HP atau komputer tanpa perlu install aplikasi tambahan.',
+        warnaAktif: 'bg-sky-500'
+      },
+      tiktok: {
+        judul: 'Downloader Video TikTok Tanpa Watermark',
+        subjudul: 'Simpan video TikTok bersih tanpa tanda air (watermark) dengan kualitas jernih.',
+        placeholder: 'https://www.tiktok.com/@username/video/...',
+        panduanJudul: 'Cara Download Video TikTok MP4 Tanpa Watermark',
+        panduanTeks: 'Cukup tempel tautan video TikTok publik di atas untuk mendapatkan file MP4 bersih yang siap ditonton offline atau diedit ulang.',
+        warnaAktif: 'bg-pink-600'
+      },
+      instagram: {
+        judul: 'Downloader Video & Reels Instagram',
+        subjudul: 'Download Instagram Reels, video feed, dan IGTV langsung ke galeri.',
+        placeholder: 'https://www.instagram.com/reel/...',
+        panduanJudul: 'Cara Download Instagram Reels Online',
+        panduanTeks: 'Simpan konten Reels inspiratif dari akun Instagram publik dengan cepat dalam format MP4 standar yang kompatibel di semua perangkat.',
+        warnaAktif: 'bg-purple-600'
+      },
+      facebook: {
+        judul: 'Downloader Video & Reels Facebook',
+        subjudul: 'Unduh video publik dan Facebook Reels dalam kualitas standar maupun HD.',
+        placeholder: 'https://www.facebook.com/watch/?v=...',
+        panduanJudul: 'Cara Download Video Facebook ke HP & PC',
+        panduanTeks: 'Salin tautan postingan video Facebook publik dan unduh langsung tanpa harus login ke akun terlebih dahulu.',
+        warnaAktif: 'bg-blue-600'
+      },
+      youtube: {
+        judul: 'Downloader Video & Shorts YouTube',
+        subjudul: 'Simpan video YouTube dan YouTube Shorts ke format MP4 dengan cepat.',
+        placeholder: 'https://www.youtube.com/watch?v=... atau https://youtube.com/shorts/...',
+        panduanJudul: 'Cara Download Video YouTube & Shorts',
+        panduanTeks: 'Masukkan tautan video YouTube atau Shorts di kolom di atas untuk mengunduh salinan video langsung ke penyimpanan lokal kamu.',
+        warnaAktif: 'bg-red-600'
+      }
+    };
+
+    function pilihTab(platform) {
+      const info = dataTab[platform];
+      if (!info) return;
+
+      // Reset semua tombol tab ke warna abu-abu
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700';
+      });
+
+      // Warnai tab yang dipilih
+      const activeBtn = document.getElementById('tab-' + platform);
+      activeBtn.className = `tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition ${info.warnaAktif} text-white shadow-lg`;
+
+      // Ubah teks halaman sesuai platform
+      document.getElementById('judulHalaman').innerText = info.judul;
+      document.getElementById('subjudulHalaman').innerText = info.subjudul;
+      document.getElementById('urlInput').placeholder = info.placeholder;
+      document.getElementById('judulPanduan').innerText = info.panduanJudul;
+      document.getElementById('deskripsiPanduan').innerText = info.panduanTeks;
+
+      // Bersihkan input dan hasil sebelumnya
+      document.getElementById('urlInput').value = '';
+      document.getElementById('hasil').classList.add('hidden');
+      document.getElementById('status').classList.add('hidden');
+    }
+
+    async function ambilVideo() {
+      const url = document.getElementById('urlInput').value.trim();
+      const status = document.getElementById('status');
+      const hasil = document.getElementById('hasil');
+      const btn = document.getElementById('btnAmbil');
+
+      if (!url) return alert('Paste link videonya dulu bro!');
+
+      btn.disabled = true;
+      btn.innerText = 'Memproses...';
+      status.innerText = 'Sedang mencari video... (tunggu 3-6 detik)';
+      status.classList.remove('hidden');
+      hasil.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.error || 'Terjadi kesalahan');
+
+        document.getElementById('judul').innerText = data.title;
+        document.getElementById('badgePlatform').innerText = data.platform;
+        document.getElementById('linkDownload').href = data.downloadUrl;
+        
+        const thumb = document.getElementById('thumb');
+        if (data.thumbnail) {
+          thumb.src = data.thumbnail;
+          thumb.classList.remove('hidden');
+        } else {
+          thumb.classList.add('hidden');
+        }
+
+        status.classList.add('hidden');
+        hasil.classList.remove('hidden');
+      } catch (err) {
+        status.innerText = '❌ ' + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Ambil Video';
+      }
+    }
+  </script>
+</body>
+</html>
