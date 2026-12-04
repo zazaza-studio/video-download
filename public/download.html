@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pilih Resolusi Unduhan MP4 &amp; Audio — ZK Downloader</title>
-  <meta name="description" content="Pilih kualitas resolusi video MP4 atau ekstrak audio jernih secara gratis tanpa batas di ZK Downloader." />
+  <title>Pilih Kualitas Unduhan MP4 &amp; Audio — ZK Downloader</title>
+  <meta name="description" content="Pilih kualitas video MP4 atau ekstrak audio jernih secara gratis tanpa batas di ZK Downloader." />
   <meta name="robots" content="noindex, follow" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-weight='800' font-size='28'%3EZK%3C/text%3E%3C/svg%3E" />
@@ -67,9 +67,9 @@
       <!-- State Loading -->
       <div id="loadingState" class="py-14 flex flex-col items-center justify-center text-center bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-8">
         <div class="loader mb-4"></div>
-        <h1 class="font-bold text-base sm:text-lg mb-1">Menganalisis Tautan &amp; Daftar Resolusi Video...</h1>
+        <h1 class="font-bold text-base sm:text-lg mb-1">Menyiapkan Video &amp; Pilihan Unduhan...</h1>
         <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 max-w-md">
-          Server ZK Downloader sedang menyiapkan kualitas MP4 dan opsi audio tercepat. Mohon tunggu sebentar.
+          Server ZK Downloader sedang memproses tautan. Mohon tunggu sebentar.
         </p>
       </div>
 
@@ -102,7 +102,7 @@
           </div>
         </section>
 
-        <!-- Daftar Pilihan Resolusi -->
+        <!-- Daftar Pilihan Unduhan -->
         <section class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
           <div class="px-5 py-3.5 border-b border-gray-100 dark:border-white/[0.07] flex items-center justify-between">
             <h2 class="font-bold text-sm sm:text-base">Pilih Kualitas &amp; Format Unduhan</h2>
@@ -112,12 +112,25 @@
           <div id="resolutionList" class="divide-y divide-gray-100 dark:divide-white/[0.06]"></div>
         </section>
 
-        <!-- Tombol Biru "+ Unduh Link Lain" -->
-        <div class="pt-1 flex justify-center">
+        <!-- Baris Tombol "+ Unduh Link Lain" dengan Statistik Kiri & Kanan -->
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <!-- Kiri: Penghitung Total Video Diunduh -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#131720] border border-gray-200 dark:border-white/10 text-xs text-gray-600 dark:text-gray-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span><strong id="liveDownloadCount" class="font-bold text-gray-900 dark:text-white">1.284</strong> Video Diunduh</span>
+          </div>
+
+          <!-- Tengah: Tombol Unduh Link Lain -->
           <a href="/" class="bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm px-7 py-3 rounded-xl transition inline-flex items-center justify-center gap-2 shadow-md shadow-blue-600/20">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             <span>Unduh Link Lain</span>
           </a>
+
+          <!-- Kanan: Status Server / Mode Kilat -->
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#131720] border border-gray-200 dark:border-white/10 text-xs text-gray-600 dark:text-gray-300">
+            <svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>Jalur <strong id="speedModeText" class="font-semibold text-blue-600 dark:text-blue-400">Direct Cepat</strong></span>
+          </div>
         </div>
 
       </div>
@@ -128,9 +141,9 @@
 
       <!-- Artikel Panduan Pemilihan Resolusi -->
       <article class="w-full bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-10 leading-relaxed">
-        <h2 class="text-xl sm:text-2xl font-bold mb-4">Panduan Lengkap Memilih Resolusi Video MP4 &amp; Audio di ZK Downloader</h2>
+        <h2 class="text-xl sm:text-2xl font-bold mb-4">Panduan Lengkap Memilih Kualitas Video MP4 &amp; Audio di ZK Downloader</h2>
         <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">
-          Setiap tautan video yang Anda tempelkan ke <strong>ZK Downloader</strong> akan dianalisis secara otomatis untuk menampilkan opsi kualitas gambar dan suara yang paling pas untuk kebutuhan berbagi di media sosial maupun status harian. Memilih resolusi yang tepat membantu Anda menghemat kuota internet sekaligus menjaga ruang penyimpanan perangkat tetap lega.
+          Setiap tautan video yang Anda tempelkan ke <strong>ZK Downloader</strong> akan dianalisis secara otomatis untuk menampilkan opsi kualitas gambar dan suara yang paling pas untuk kebutuhan berbagi di media sosial maupun status harian. Memilih kualitas yang tepat membantu Anda menghemat kuota internet sekaligus menjaga ruang penyimpanan perangkat tetap lega.
         </p>
         <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-6">
           Seluruh pilihan unduhan video di atas sudah dilengkapi dengan jalur audio dalam kontainer <strong>MP4</strong> agar dapat langsung diputar di berbagai pemutar media HP Android, iPhone, Windows, maupun macOS tanpa perlu konversi tambahan.
@@ -180,11 +193,11 @@
 
           <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
             <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
-              <span>Apa perbedaan ukuran file yang tertera di setiap resolusi?</span>
+              <span>Apakah setiap file yang diunduh memiliki nama yang berbeda?</span>
               <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
             </summary>
             <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Angka ukuran (MB) merupakan estimasi kapasitas file berdasarkan durasi video dan tingkat kerapatan piksel (resolusi). Pilihan Hemat Kuota memiliki ukuran paling ringkas untuk diunduh lebih cepat.
+              Ya, ZK Downloader otomatis memberi nama file unik berdasarkan potongan judul video dan kode angka acak agar berkas di galeri maupun folder unduhan Anda tidak saling tertimpa.
             </p>
           </details>
 
@@ -231,12 +244,44 @@
     const params = new URLSearchParams(window.location.search);
     const videoUrl = params.get('url');
     let currentFormats = [];
+    let currentVideoTitle = 'ZK-Downloader';
 
     function formatDuration(sec) {
       if (!sec || isNaN(sec)) return 'HD';
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Ambil 2 kata terakhir dari judul + 4 angka acak (tanpa ukuran pixel)
+    function makeUniqueFilename(title, height) {
+      const words = (title || '')
+        .replace(/[^a-zA-Z0-9\s]/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter((w) => w.length > 0);
+
+      const lastTwoWords = words.length >= 2
+        ? words.slice(-2).join('-')
+        : (words[0] || 'ZK-Video');
+
+      const random4Digits = Math.floor(1000 + Math.random() * 9000);
+
+      if (height === 'mp3') {
+        return `${lastTwoWords}-${random4Digits}.m4a`;
+      }
+      return `${lastTwoWords}-${random4Digits}.mp4`;
+    }
+
+    function incrementLiveCount(newCountFromServer) {
+      const el = document.getElementById('liveDownloadCount');
+      if (!el) return;
+      if (typeof newCountFromServer === 'number') {
+        el.textContent = newCountFromServer.toLocaleString('id-ID');
+      } else {
+        const current = parseInt(el.textContent.replace(/\D/g, ''), 10) || 1284;
+        el.textContent = (current + 1).toLocaleString('id-ID');
+      }
     }
 
     async function loadFormats() {
@@ -254,6 +299,11 @@
         }
 
         currentFormats = data.formats || [];
+        currentVideoTitle = data.title || 'ZK-Downloader';
+
+        if (typeof data.totalDownloads === 'number') {
+          incrementLiveCount(data.totalDownloads);
+        }
 
         document.title = `Download ${data.title} — ZK Downloader`;
         document.getElementById('thumbImg').src = data.thumbnail || 'https://placehold.co/600x400/131720/9ca3af?text=ZK+Downloader';
@@ -340,14 +390,14 @@
     async function triggerDownload(btn, height, formatIndex) {
       if (btn.disabled) return;
       const originalHTML = btn.innerHTML;
-      const filename = height === 'mp3' ? 'ZK-Downloader-Audio.m4a' : `ZK-Downloader-${height}p.mp4`;
+      const filename = makeUniqueFilename(currentVideoTitle, height);
 
       btn.disabled = true;
       btn.classList.add('opacity-80', 'cursor-wait');
       btn.innerHTML = `<span class="btn-loader"></span><span>Download...</span>`;
 
       try {
-        // 1. Jalur Kilat: Coba tarik langsung dari CDN asli (0 beban server)
+        // 1. Jalur Kilat: Tarik langsung dari CDN asli
         const formatObj = formatIndex >= 0 ? currentFormats[formatIndex] : null;
         if (formatObj && formatObj.directUrl) {
           try {
@@ -356,11 +406,15 @@
               const blob = await directRes.blob();
               if (blob.size > 0) {
                 saveBlobFile(blob, filename);
+                fetch('/api/track-download', { method: 'POST' })
+                  .then((r) => r.json())
+                  .then((d) => incrementLiveCount(d.totalDownloads))
+                  .catch(() => incrementLiveCount());
                 return;
               }
             }
           } catch (_) {
-            // Jika terkena CORS dari CDN (misal TikTok), lanjut otomatis ke jalur proxy server
+            // Jika kena CORS, lanjut otomatis ke jalur proxy server
           }
         }
 
@@ -374,6 +428,7 @@
 
         const blob = await res.blob();
         saveBlobFile(blob, filename);
+        incrementLiveCount();
       } catch (err) {
         alert(err.message);
       } finally {
