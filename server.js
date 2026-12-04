@@ -43,7 +43,7 @@ function isYoutubeUrl(rawUrl) {
   return /(youtube\.com|youtu\.be)/i.test(rawUrl);
 }
 
-// 1. Ambil Detail Video & Daftar Resolusi
+// 1. Ambil Detail Video & Saring 2 Pilihan (Sedang & Paling Rendah)
 app.get('/api/formats', (req, res) => {
   const videoUrl = req.query.url;
   if (!videoUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
@@ -89,16 +89,43 @@ app.get('/api/formats', (req, res) => {
           }
         });
 
-        const formats = Array.from(resolutionMap.values()).sort((a, b) => b.height - a.height);
+        // Urutkan dari resolusi tertinggi ke terendah
+        const allFormats = Array.from(resolutionMap.values()).sort((a, b) => b.height - a.height);
+        const selectedFormats = [];
 
-        if (formats.length === 0) {
-          formats.push({
-            height: 1080,
-            resolution: 'HD (Original)',
+        if (allFormats.length === 0) {
+          selectedFormats.push({
+            height: 720,
+            resolution: 'Kualitas Sedang (720p)',
             ext: 'mp4',
             sizeBytes: 0,
-            sizeText: 'Auto'
+            sizeText: 'Cocok untuk Status'
           });
+        } else if (allFormats.length === 1) {
+          selectedFormats.push({
+            ...allFormats[0],
+            resolution: `Kualitas Sedang (${allFormats[0].resolution})`
+          });
+        } else {
+          // Cari resolusi sedang (sekitar 720p/540p/480p), jangan yang terlalu berat
+          const mediumCandidate =
+            allFormats.find((f) => f.height <= 720 && f.height >= 480) ||
+            allFormats[Math.floor(allFormats.length / 2)];
+
+          // Ambil resolusi paling rendah (paling hemat kuota)
+          const lowestCandidate = allFormats[allFormats.length - 1];
+
+          selectedFormats.push({
+            ...mediumCandidate,
+            resolution: `Kualitas Sedang (${mediumCandidate.resolution})`
+          });
+
+          if (lowestCandidate.height !== mediumCandidate.height) {
+            selectedFormats.push({
+              ...lowestCandidate,
+              resolution: `Hemat Kuota (${lowestCandidate.resolution})`
+            });
+          }
         }
 
         res.json({
@@ -107,7 +134,7 @@ app.get('/api/formats', (req, res) => {
           duration: info.duration || 0,
           uploader: info.uploader || info.channel || 'Kreator',
           platform: info.extractor_key || 'Video',
-          formats
+          formats: selectedFormats
         });
       } catch {
         res.status(500).json({ error: 'Gagal memproses daftar resolusi video.' });
