@@ -1,97 +1,174 @@
 const express = require('express');
-const cors = require('cors');
-const youtubedl = require('youtube-dl-exec');
+const { execFile } = require('child_process');
+const path = require('path');
+const fs = require('fs');
+const os = require('os');
 
 const app = express();
-app.use(cors());
-app.use(express.json());
-app.use(express.static('public'));
+const PORT = process.env.PORT || 3000;
 
-function bersihkanUrl(rawUrl) {
-  try {
-    const parsed = new URL(rawUrl.trim());
-    if (parsed.hostname.includes('youtu.be') || parsed.hostname.includes('youtube.com')) {
-      parsed.searchParams.delete('t');
-      parsed.searchParams.delete('si');
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Cari lokasi yt-dlp otomatis (Windows / Linux Docker)
+function getYtDlpCmd() {
+  if (process.platform === 'win32') {
+    const localAppData = process.env.LOCALAPPDATA || '';
+    const possiblePaths = [
+      path.join(__dirname, 'yt-dlp.exe'),
+      path.join(localAppData, 'Microsoft', 'WinGet', 'Links', 'yt-dlp.exe')
+    ];
+    for (const p of possiblePaths) {
+      if (fs.existsSync(p)) return p;
     }
-    if (parsed.hostname.includes('instagram.com') || parsed.hostname.includes('tiktok.com')) {
-      parsed.search = '';
-    }
-    return parsed.toString();
-  } catch (e) {
-    return rawUrl.trim();
   }
+  return 'yt-dlp';
 }
 
-app.post('/api/download', async (req, res) => {
-  const { url } = req.body;
+const YTDLP_CMD = getYtDlpCmd();
 
-  if (!url) {
-    return res.status(400).json({ error: 'Link videonya jangan kosong bro!' });
+function getEnvWithFfmpeg() {
+  const env = { ...process.env };
+  if (process.platform === 'win32' && process.env.LOCALAPPDATA) {
+    const wingetLinks = path.join(process.env.LOCALAPPDATA, 'Microsoft', 'WinGet', 'Links');
+    env.PATH = `${__dirname};${wingetLinks};${env.PATH || ''}`;
   }
+  return env;
+}
 
-  const cleanUrl = bersihkanUrl(url);
+// 1. Ambil Detail Video & Daftar Resolusi
+app.get('/api/formats', (req, res) => {
+  const videoUrl = req.query.url;
+  if (!videoUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
 
-  try {
-    const info = await youtubedl(cleanUrl, {
-      dumpSingleJson: true,
-      noWarnings: true,
-      noCheckCertificates: true,
-      extractorArgs: 'youtube:player_client=android',
-    });
+  execFile(
+    YTDLP_CMD,
+    ['--dump-single-json', '--no-playlist', '--no-warnings', videoUrl],
+    { maxBuffer: 1024 * 1024 * 25, env: getEnvWithFfmpeg() },
+    (err, stdout, stderr) => {
+      if (err) {
+        console.error('yt-dlp error:', stderr || err.message);
+        return res.status(500).json({
+          error: 'Gagal mengambil data video. Pastikan link publik.'
+        });
+      }
 
-    // Arahkan tombol download ke endpoint streaming yt-dlp dengan membawa URL asli postingan
-    const downloadUrl = `/api/stream-download?url=${encodeURIComponent(cleanUrl)}`;
+      try {
+        const info = JSON.parse(stdout);
+        const rawFormats = info.formats || [];
+        const resolutionMap = new Map();
 
-    res.json({
-      title: info.title || 'Video Social Media',
-      thumbnail: info.thumbnail,
-      platform: info.extractor_key || 'Video',
-      downloadUrl: downloadUrl
-    });
+        rawFormats.forEach((f) => {
+          if (f.vcodec && f.vcodec !== 'none' && f.height) {
+            const resLabel = `${f.height}p`;
+            const sizeBytes = f.filesize || f.filesize_approx || 0;
+            const existing = resolutionMap.get(resLabel);
 
-  } catch (error) {
-    console.error('DETAIL ERROR:', error.stderr || error.message);
-    res.status(500).json({ error: 'Gagal mengambil info video. Pastikan link valid dan bersifat publik.' });
-  }
-});
+            if (!existing || (f.ext === 'mp4' && existing.ext !== 'mp4') || sizeBytes > existing.sizeBytes) {
+              resolutionMap.set(resLabel, {
+                height: f.height,
+                resolution: resLabel,
+                ext: 'mp4',
+                sizeBytes,
+                sizeText: sizeBytes > 0 ? `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB` : 'Auto'
+              });
+            }
+          }
+        });
 
-// Jalur streaming langsung menggunakan yt-dlp (otomatis bawa cookie & header tiap platform)
-app.get('/api/stream-download', (req, res) => {
-  const { url } = req.query;
-  if (!url) return res.status(400).send('URL tidak ditemukan');
+        const formats = Array.from(resolutionMap.values()).sort((a, b) => b.height - a.height);
 
-  const filename = `VidSavePro-${Date.now()}.mp4`;
-  res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-  res.setHeader('Content-Type', 'video/mp4');
+        if (formats.length === 0) {
+          formats.push({
+            height: 1080,
+            resolution: 'HD (Original)',
+            ext: 'mp4',
+            sizeBytes: 0,
+            sizeText: 'Auto'
+          });
+        }
 
-  const subprocess = youtubedl.exec(url, {
-    output: '-',
-    format: 'b[ext=mp4]/b',
-    noWarnings: true,
-    noCheckCertificates: true,
-    extractorArgs: 'youtube:player_client=android',
-  });
-
-  subprocess.stdout.pipe(res);
-
-  subprocess.stderr.on('data', (data) => {
-    console.error('Stream stderr:', data.toString());
-  });
-
-  subprocess.on('error', (err) => {
-    console.error('Stream error:', err);
-    if (!res.headersSent) {
-      res.status(500).send('Gagal mengunduh aliran video.');
+        res.json({
+          title: info.title || 'Video Tanpa Judul',
+          thumbnail: info.thumbnail || '',
+          duration: info.duration || 0,
+          uploader: info.uploader || info.channel || 'Kreator',
+          platform: info.extractor_key || 'Video',
+          formats
+        });
+      } catch (parseErr) {
+        res.status(500).json({ error: 'Gagal memproses daftar resolusi video.' });
+      }
     }
-  });
+  );
+});
 
-  req.on('close', () => {
-    subprocess.kill();
+// 2. Eksekusi Download Anti 0 KB (Simpan Sementara -> Validasi Ukuran -> Kirim -> Hapus)
+app.get('/api/download', (req, res) => {
+  const videoUrl = req.query.url;
+  const height = req.query.height;
+
+  if (!videoUrl) return res.status(400).send('URL tidak valid.');
+
+  const env = getEnvWithFfmpeg();
+  const isAudio = height === 'mp3';
+  const numHeight = Number(height);
+  const uniqueId = Date.now();
+
+  // Gunakan .m4a untuk audio cepat tanpa transcode berat, atau .mp4 untuk video
+  const ext = isAudio ? 'm4a' : 'mp4';
+  const tempFile = path.join(os.tmpdir(), `zk-downloader-${uniqueId}.${ext}`);
+  const safeFilename = isAudio
+    ? 'ZK-Downloader-Audio.m4a'
+    : `ZK-Downloader-${!isNaN(numHeight) ? numHeight : 'HD'}p.mp4`;
+
+  let args = [];
+  if (isAudio) {
+    args = [
+      '-f', 'bestaudio[ext=m4a]/bestaudio',
+      '--no-playlist',
+      '-o', tempFile,
+      videoUrl
+    ];
+  } else if (!isNaN(numHeight)) {
+    // Prioritaskan format gabungan video+audio atau single-file mp4 dengan fallback aman
+    args = [
+      '-f', `bestvideo[height<=${numHeight}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${numHeight}][ext=mp4]/best[height<=${numHeight}]/best`,
+      '--merge-output-format', 'mp4',
+      '--no-playlist',
+      '-o', tempFile,
+      videoUrl
+    ];
+  } else {
+    args = [
+      '-f', 'best[ext=mp4]/best',
+      '--no-playlist',
+      '-o', tempFile,
+      videoUrl
+    ];
+  }
+
+  console.log(`Mulai mengunduh (${safeFilename})...`);
+
+  execFile(YTDLP_CMD, args, { env, maxBuffer: 1024 * 1024 * 50 }, (err, stdout, stderr) => {
+    // Pastikan file benar-benar ada dan ukurannya > 0 byte sebelum dikirim!
+    if (err || !fs.existsSync(tempFile) || fs.statSync(tempFile).size === 0) {
+      console.error('Download gagal:', stderr || err);
+      if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
+      return res.status(500).send(
+        'Gagal mengunduh file. Pastikan ffmpeg sudah terinstal (ketik "winget install Gyan.FFmpeg" di CMD lalu restart terminal).'
+      );
+    }
+
+    console.log(`Selesai! Mengirim ${safeFilename} (${(fs.statSync(tempFile).size / (1024 * 1024)).toFixed(1)} MB)`);
+
+    res.download(tempFile, safeFilename, (sendErr) => {
+      fs.unlink(tempFile, () => {});
+      if (sendErr) console.error('Send error:', sendErr);
+    });
   });
 });
 
-const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Server Multi-Downloader jalan di http://localhost:${PORT}`);
+  console.log(`Server ZK Downloader aktif di http://localhost:${PORT}`);
+  console.log(`Engine yt-dlp: ${YTDLP_CMD}`);
 });
