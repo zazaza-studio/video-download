@@ -9,9 +9,35 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Rekam jejak ringan di memori server
+const stats = {
+  startedAt: new Date().toISOString(),
+  totalChecks: 0,
+  totalDownloads: 0,
+  byPlatform: {},
+  recentLogs: [] // Maksimal 20 aktivitas terakhir
+};
+
+function logActivity(action, platform, title) {
+  const cleanPlatform = (platform || 'Lainnya').toUpperCase();
+  stats.byPlatform[cleanPlatform] = (stats.byPlatform[cleanPlatform] || 0) + 1;
+  stats.recentLogs.unshift({
+    waktu: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+    aksi: action,
+    platform: cleanPlatform,
+    judul: (title || '').slice(0, 50)
+  });
+  if (stats.recentLogs.length > 20) stats.recentLogs.pop();
+}
+
 // Endpoint ringan anti-tidur
 app.get('/ping', (req, res) => {
   res.status(200).send('OK');
+});
+
+// Endpoint kecil buat cek statistik penggunaan (buka di browser: /api/stats)
+app.get('/api/stats', (req, res) => {
+  res.json(stats);
 });
 
 function getYtDlpCmd() {
@@ -43,7 +69,7 @@ function isYoutubeUrl(rawUrl) {
   return /(youtube\.com|youtu\.be)/i.test(rawUrl);
 }
 
-// 1. Ambil Detail Video, Direct CDN Link & Saring 2 Pilihan (Sedang & Hemat Kuota)
+// 1. Ambil Detail Video, Direct CDN Link & Saring 2 Pilihan
 app.get('/api/formats', (req, res) => {
   const videoUrl = req.query.url;
   if (!videoUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
@@ -77,7 +103,6 @@ app.get('/api/formats', (req, res) => {
             const sizeBytes = f.filesize || f.filesize_approx || 0;
             const existing = resolutionMap.get(resLabel);
 
-            // Cek apakah format ini punya direct HTTP(S) MP4 URL (bukan manifest m3u8/dash) & sudah ada audio
             const hasAudio = f.acodec && f.acodec !== 'none';
             const isDirectMp4 =
               f.ext === 'mp4' &&
@@ -141,6 +166,10 @@ app.get('/api/formats', (req, res) => {
           }
         }
 
+        // Catat ke statistik ringan
+        stats.totalChecks += 1;
+        logActivity('Cek Link', info.extractor_key, info.title);
+
         res.json({
           title: info.title || 'Video Tanpa Judul',
           thumbnail: info.thumbnail || '',
@@ -156,7 +185,7 @@ app.get('/api/formats', (req, res) => {
   );
 });
 
-// 2. Fallback Proxy Download via Server (jika direct CDN diblokir browser)
+// 2. Fallback Proxy Download via Server
 app.get('/api/download', (req, res) => {
   const videoUrl = req.query.url;
   const height = req.query.height;
@@ -165,16 +194,18 @@ app.get('/api/download', (req, res) => {
     return res.status(400).send('URL tidak didukung.');
   }
 
+  stats.totalDownloads += 1;
+
   const env = getEnvWithFfmpeg();
   const isAudio = height === 'mp3';
   const numHeight = Number(height);
-  const uniqueId = Date.now();
+  const uniqueId = Math.floor(1000 + Math.random() * 9000);
 
   const ext = isAudio ? 'm4a' : 'mp4';
-  const tempFile = path.join(os.tmpdir(), `zk-downloader-${uniqueId}.${ext}`);
+  const tempFile = path.join(os.tmpdir(), `zk-downloader-${Date.now()}-${uniqueId}.${ext}`);
   const safeFilename = isAudio
-    ? 'ZK-Downloader-Audio.m4a'
-    : `ZK-Downloader-${!isNaN(numHeight) ? numHeight : 'HD'}p.mp4`;
+    ? `ZK-Audio-${uniqueId}.m4a`
+    : `ZK-Video-${!isNaN(numHeight) ? numHeight : 'HD'}p-${uniqueId}.mp4`;
 
   let args = [];
   if (isAudio) {
