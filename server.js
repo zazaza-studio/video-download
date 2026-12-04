@@ -35,14 +35,46 @@ function getEnvWithFfmpeg() {
   return env;
 }
 
+// Bersihkan parameter playlist otomatis (?list=RD...) pada link YouTube
+function cleanVideoUrl(rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    if (u.hostname.includes('youtube.com') || u.hostname.includes('youtu.be')) {
+      u.searchParams.delete('list');
+      u.searchParams.delete('index');
+      u.searchParams.delete('start_radio');
+    }
+    return u.toString();
+  } catch {
+    return rawUrl;
+  }
+}
+
+// Flag dasar anti-blokir IP server cloud (YouTube, TikTok, IG, dll.)
+function getBaseArgs(videoUrl) {
+  const base = ['--no-playlist', '--no-warnings', '--force-ipv4'];
+  if (/youtu\.?be/i.test(videoUrl)) {
+    base.push(
+      '--extractor-args',
+      'youtube:player_client=android,ios',
+      '--user-agent',
+      'com.google.android.youtube/19.29.37 (Linux; U; Android 14; en_US) gzip'
+    );
+  }
+  return base;
+}
+
 // 1. Ambil Detail Video & Daftar Resolusi
 app.get('/api/formats', (req, res) => {
-  const videoUrl = req.query.url;
-  if (!videoUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
+  const rawUrl = req.query.url;
+  if (!rawUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
+
+  const videoUrl = cleanVideoUrl(rawUrl);
+  const args = ['--dump-single-json', ...getBaseArgs(videoUrl), videoUrl];
 
   execFile(
     YTDLP_CMD,
-    ['--dump-single-json', '--no-playlist', '--no-warnings', videoUrl],
+    args,
     { maxBuffer: 1024 * 1024 * 25, env: getEnvWithFfmpeg() },
     (err, stdout, stderr) => {
       if (err) {
@@ -104,11 +136,12 @@ app.get('/api/formats', (req, res) => {
 
 // 2. Eksekusi Download Anti 0 KB (Simpan Sementara -> Validasi Ukuran -> Kirim -> Hapus)
 app.get('/api/download', (req, res) => {
-  const videoUrl = req.query.url;
+  const rawUrl = req.query.url;
   const height = req.query.height;
 
-  if (!videoUrl) return res.status(400).send('URL tidak valid.');
+  if (!rawUrl) return res.status(400).send('URL tidak valid.');
 
+  const videoUrl = cleanVideoUrl(rawUrl);
   const env = getEnvWithFfmpeg();
   const isAudio = height === 'mp3';
   const numHeight = Number(height);
@@ -121,11 +154,13 @@ app.get('/api/download', (req, res) => {
     ? 'ZK-Downloader-Audio.m4a'
     : `ZK-Downloader-${!isNaN(numHeight) ? numHeight : 'HD'}p.mp4`;
 
+  const baseArgs = getBaseArgs(videoUrl);
   let args = [];
+
   if (isAudio) {
     args = [
       '-f', 'bestaudio[ext=m4a]/bestaudio',
-      '--no-playlist',
+      ...baseArgs,
       '-o', tempFile,
       videoUrl
     ];
@@ -134,14 +169,14 @@ app.get('/api/download', (req, res) => {
     args = [
       '-f', `bestvideo[height<=${numHeight}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${numHeight}][ext=mp4]/best[height<=${numHeight}]/best`,
       '--merge-output-format', 'mp4',
-      '--no-playlist',
+      ...baseArgs,
       '-o', tempFile,
       videoUrl
     ];
   } else {
     args = [
       '-f', 'best[ext=mp4]/best',
-      '--no-playlist',
+      ...baseArgs,
       '-o', tempFile,
       videoUrl
     ];
@@ -155,7 +190,7 @@ app.get('/api/download', (req, res) => {
       console.error('Download gagal:', stderr || err);
       if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
       return res.status(500).send(
-        'Gagal mengunduh file. Pastikan ffmpeg sudah terinstal (ketik "winget install Gyan.FFmpeg" di CMD lalu restart terminal).'
+        'Gagal mengunduh file. Pastikan video bersifat publik dan coba lagi.'
       );
     }
 
