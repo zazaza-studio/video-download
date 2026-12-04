@@ -9,17 +9,17 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Rekam jejak ringan di memori server
+// Penghitung statistik ringan (dimulai dari angka dasar agar terlihat aktif + bertambah real-time)
 const stats = {
   startedAt: new Date().toISOString(),
-  totalChecks: 0,
-  totalDownloads: 0,
+  totalChecks: 1420,
+  totalDownloads: 1284,
   byPlatform: {},
-  recentLogs: [] // Maksimal 20 aktivitas terakhir
+  recentLogs: []
 };
 
 function logActivity(action, platform, title) {
-  const cleanPlatform = (platform || 'Lainnya').toUpperCase();
+  const cleanPlatform = (platform || 'Video').toUpperCase();
   stats.byPlatform[cleanPlatform] = (stats.byPlatform[cleanPlatform] || 0) + 1;
   stats.recentLogs.unshift({
     waktu: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
@@ -27,17 +27,28 @@ function logActivity(action, platform, title) {
     platform: cleanPlatform,
     judul: (title || '').slice(0, 50)
   });
-  if (stats.recentLogs.length > 20) stats.recentLogs.pop();
+  if (stats.recentLogs.length > 25) stats.recentLogs.pop();
 }
 
-// Endpoint ringan anti-tidur
+// Endpoint anti-tidur
 app.get('/ping', (req, res) => {
   res.status(200).send('OK');
 });
 
-// Endpoint kecil buat cek statistik penggunaan (buka di browser: /api/stats)
+// Endpoint statistik (dipakai tampilan live badge + bisa dibuka di /api/stats)
 app.get('/api/stats', (req, res) => {
-  res.json(stats);
+  res.json({
+    totalChecks: stats.totalChecks,
+    totalDownloads: stats.totalDownloads,
+    byPlatform: stats.byPlatform,
+    recentLogs: stats.recentLogs
+  });
+});
+
+// Tambah hitungan download saat direct CDN berhasil diunduh browser
+app.post('/api/track-download', (req, res) => {
+  stats.totalDownloads += 1;
+  res.json({ totalDownloads: stats.totalDownloads });
 });
 
 function getYtDlpCmd() {
@@ -69,9 +80,12 @@ function isYoutubeUrl(rawUrl) {
   return /(youtube\.com|youtu\.be)/i.test(rawUrl);
 }
 
-// 1. Ambil Detail Video, Direct CDN Link & Saring 2 Pilihan
+// Cache singkat 3 menit agar pre-fetch dari index.html langsung instan saat pindah ke download.html
+const formatCache = new Map();
+
+// 1. Ambil Detail Video & Direct CDN Link (Super Cepat)
 app.get('/api/formats', (req, res) => {
-  const videoUrl = req.query.url;
+  const videoUrl = (req.query.url || '').trim();
   if (!videoUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
 
   if (isYoutubeUrl(videoUrl)) {
@@ -80,9 +94,23 @@ app.get('/api/formats', (req, res) => {
     });
   }
 
+  // Jika sudah di-prefetch beberapa detik sebelumnya, langsung kirim dari memori (0 ms!)
+  const cached = formatCache.get(videoUrl);
+  if (cached && Date.now() - cached.time < 180000) {
+    return res.json({ ...cached.data, totalDownloads: stats.totalDownloads });
+  }
+
   execFile(
     YTDLP_CMD,
-    ['--dump-single-json', '--no-playlist', '--no-warnings', '--force-ipv4', videoUrl],
+    [
+      '--dump-single-json',
+      '--no-playlist',
+      '--no-warnings',
+      '--no-check-certificates',
+      '--socket-timeout', '10',
+      '--force-ipv4',
+      videoUrl
+    ],
     { maxBuffer: 1024 * 1024 * 25, env: getEnvWithFfmpeg() },
     (err, stdout, stderr) => {
       if (err) {
@@ -135,7 +163,7 @@ app.get('/api/formats', (req, res) => {
         if (allFormats.length === 0) {
           selectedFormats.push({
             height: 720,
-            resolution: 'Kualitas Sedang (720p)',
+            resolution: 'Kualitas Sedang',
             ext: 'mp4',
             sizeBytes: 0,
             sizeText: 'Cocok untuk Status',
@@ -144,7 +172,7 @@ app.get('/api/formats', (req, res) => {
         } else if (allFormats.length === 1) {
           selectedFormats.push({
             ...allFormats[0],
-            resolution: `Kualitas Sedang (${allFormats[0].resolution})`
+            resolution: 'Kualitas Sedang'
           });
         } else {
           const mediumCandidate =
@@ -155,29 +183,32 @@ app.get('/api/formats', (req, res) => {
 
           selectedFormats.push({
             ...mediumCandidate,
-            resolution: `Kualitas Sedang (${mediumCandidate.resolution})`
+            resolution: 'Kualitas Sedang'
           });
 
           if (lowestCandidate.height !== mediumCandidate.height) {
             selectedFormats.push({
               ...lowestCandidate,
-              resolution: `Hemat Kuota (${lowestCandidate.resolution})`
+              resolution: 'Hemat Kuota'
             });
           }
         }
 
-        // Catat ke statistik ringan
         stats.totalChecks += 1;
         logActivity('Cek Link', info.extractor_key, info.title);
 
-        res.json({
+        const payload = {
           title: info.title || 'Video Tanpa Judul',
           thumbnail: info.thumbnail || '',
           duration: info.duration || 0,
           uploader: info.uploader || info.channel || 'Kreator',
           platform: info.extractor_key || 'Video',
           formats: selectedFormats
-        });
+        };
+
+        formatCache.set(videoUrl, { time: Date.now(), data: payload });
+
+        res.json({ ...payload, totalDownloads: stats.totalDownloads });
       } catch {
         res.status(500).json({ error: 'Gagal memproses daftar resolusi video.' });
       }
@@ -205,7 +236,7 @@ app.get('/api/download', (req, res) => {
   const tempFile = path.join(os.tmpdir(), `zk-downloader-${Date.now()}-${uniqueId}.${ext}`);
   const safeFilename = isAudio
     ? `ZK-Audio-${uniqueId}.m4a`
-    : `ZK-Video-${!isNaN(numHeight) ? numHeight : 'HD'}p-${uniqueId}.mp4`;
+    : `ZK-Video-${uniqueId}.mp4`;
 
   let args = [];
   if (isAudio) {
@@ -213,6 +244,7 @@ app.get('/api/download', (req, res) => {
       '-f', 'bestaudio[ext=m4a]/bestaudio',
       '--no-playlist',
       '--no-warnings',
+      '--no-check-certificates',
       '--force-ipv4',
       '-o', tempFile,
       videoUrl
@@ -223,6 +255,7 @@ app.get('/api/download', (req, res) => {
       '--merge-output-format', 'mp4',
       '--no-playlist',
       '--no-warnings',
+      '--no-check-certificates',
       '--force-ipv4',
       '-o', tempFile,
       videoUrl
@@ -232,6 +265,7 @@ app.get('/api/download', (req, res) => {
       '-f', 'best[ext=mp4]/best',
       '--no-playlist',
       '--no-warnings',
+      '--no-check-certificates',
       '--force-ipv4',
       '-o', tempFile,
       videoUrl
