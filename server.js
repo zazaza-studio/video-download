@@ -14,7 +14,6 @@ app.get('/ping', (req, res) => {
   res.status(200).send('OK');
 });
 
-// Cari lokasi yt-dlp otomatis (Windows / Linux Docker)
 function getYtDlpCmd() {
   if (process.platform === 'win32') {
     const localAppData = process.env.LOCALAPPDATA || '';
@@ -40,52 +39,49 @@ function getEnvWithFfmpeg() {
   return env;
 }
 
-// Bersihkan parameter playlist otomatis (?list=RD...) pada link YouTube
-function cleanVideoUrl(rawUrl) {
-  try {
-    const u = new URL(rawUrl);
-    if (u.hostname.includes('youtube.com') || u.hostname.includes('youtu.be')) {
-      u.searchParams.delete('list');
-      u.searchParams.delete('index');
-      u.searchParams.delete('start_radio');
-    }
-    return u.toString();
-  } catch {
-    return rawUrl;
-  }
-}
-
-// Flag dasar anti-blokir IP server cloud (YouTube, TikTok, IG, dll.)
-function getBaseArgs(videoUrl) {
-  const base = ['--no-playlist', '--no-warnings', '--force-ipv4'];
-  if (/youtu\.?be/i.test(videoUrl)) {
-    base.push(
-      '--extractor-args',
-      'youtube:player_client=android,ios',
-      '--user-agent',
-      'com.google.android.youtube/19.29.37 (Linux; U; Android 14; en_US) gzip'
-    );
-  }
-  return base;
+function isYoutubeUrl(rawUrl) {
+  return /(youtube\.com|youtu\.be)/i.test(rawUrl);
 }
 
 // 1. Ambil Detail Video & Daftar Resolusi
-app.get('/api/formats', (req, res) => {
-  const rawUrl = req.query.url;
-  if (!rawUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
+app.get('/api/formats', async (req, res) => {
+  const videoUrl = req.query.url;
+  if (!videoUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
 
-  const videoUrl = cleanVideoUrl(rawUrl);
-  const args = ['--dump-single-json', ...getBaseArgs(videoUrl), videoUrl];
+  // Perlakuan khusus YouTube: ambil metadata & preview resmi via oEmbed
+  if (isYoutubeUrl(videoUrl)) {
+    try {
+      const oembedRes = await fetch(
+        `https://www.youtube.com/oembed?url=${encodeURIComponent(videoUrl)}&format=json`
+      );
+      if (!oembedRes.ok) {
+        return res.status(400).json({ error: 'Video YouTube tidak ditemukan atau bersifat privat.' });
+      }
+      const data = await oembedRes.json();
+      return res.json({
+        title: data.title || 'Video YouTube',
+        thumbnail: data.thumbnail_url || '',
+        duration: 0,
+        uploader: data.author_name || 'Channel YouTube',
+        platform: 'YouTube',
+        isYoutubePreview: true,
+        formats: []
+      });
+    } catch {
+      return res.status(500).json({ error: 'Gagal memuat pratinjau YouTube.' });
+    }
+  }
 
+  // Platform lain (TikTok, IG, Facebook, X)
   execFile(
     YTDLP_CMD,
-    args,
+    ['--dump-single-json', '--no-playlist', '--no-warnings', '--force-ipv4', videoUrl],
     { maxBuffer: 1024 * 1024 * 25, env: getEnvWithFfmpeg() },
     (err, stdout, stderr) => {
       if (err) {
         console.error('yt-dlp error:', stderr || err.message);
         return res.status(500).json({
-          error: 'Gagal mengambil data video. Pastikan link publik.'
+          error: 'Gagal mengambil data video. Pastikan tautan bersifat publik.'
         });
       }
 
@@ -130,76 +126,74 @@ app.get('/api/formats', (req, res) => {
           duration: info.duration || 0,
           uploader: info.uploader || info.channel || 'Kreator',
           platform: info.extractor_key || 'Video',
+          isYoutubePreview: false,
           formats
         });
-      } catch (parseErr) {
+      } catch {
         res.status(500).json({ error: 'Gagal memproses daftar resolusi video.' });
       }
     }
   );
 });
 
-// 2. Eksekusi Download Anti 0 KB (Simpan Sementara -> Validasi Ukuran -> Kirim -> Hapus)
+// 2. Eksekusi Download Cepat (Prioritas Single-File MP4 tanpa merge berat)
 app.get('/api/download', (req, res) => {
-  const rawUrl = req.query.url;
+  const videoUrl = req.query.url;
   const height = req.query.height;
 
-  if (!rawUrl) return res.status(400).send('URL tidak valid.');
+  if (!videoUrl) return res.status(400).send('URL tidak valid.');
+  if (isYoutubeUrl(videoUrl)) {
+    return res.status(400).send('Pengunduhan langsung tidak tersedia untuk tautan YouTube.');
+  }
 
-  const videoUrl = cleanVideoUrl(rawUrl);
   const env = getEnvWithFfmpeg();
   const isAudio = height === 'mp3';
   const numHeight = Number(height);
   const uniqueId = Date.now();
 
-  // Gunakan .m4a untuk audio cepat tanpa transcode berat, atau .mp4 untuk video
   const ext = isAudio ? 'm4a' : 'mp4';
   const tempFile = path.join(os.tmpdir(), `zk-downloader-${uniqueId}.${ext}`);
   const safeFilename = isAudio
     ? 'ZK-Downloader-Audio.m4a'
     : `ZK-Downloader-${!isNaN(numHeight) ? numHeight : 'HD'}p.mp4`;
 
-  const baseArgs = getBaseArgs(videoUrl);
   let args = [];
-
   if (isAudio) {
     args = [
       '-f', 'bestaudio[ext=m4a]/bestaudio',
-      ...baseArgs,
+      '--no-playlist',
+      '--no-warnings',
+      '--force-ipv4',
       '-o', tempFile,
       videoUrl
     ];
   } else if (!isNaN(numHeight)) {
-    // Prioritaskan format gabungan video+audio atau single-file mp4 dengan fallback aman
     args = [
-      '-f', `bestvideo[height<=${numHeight}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${numHeight}][ext=mp4]/best[height<=${numHeight}]/best`,
+      '-f', `best[height<=${numHeight}][ext=mp4]/best[height<=${numHeight}]/bestvideo[height<=${numHeight}][ext=mp4]+bestaudio[ext=m4a]/best`,
       '--merge-output-format', 'mp4',
-      ...baseArgs,
+      '--no-playlist',
+      '--no-warnings',
+      '--force-ipv4',
       '-o', tempFile,
       videoUrl
     ];
   } else {
     args = [
       '-f', 'best[ext=mp4]/best',
-      ...baseArgs,
+      '--no-playlist',
+      '--no-warnings',
+      '--force-ipv4',
       '-o', tempFile,
       videoUrl
     ];
   }
 
-  console.log(`Mulai mengunduh (${safeFilename})...`);
-
   execFile(YTDLP_CMD, args, { env, maxBuffer: 1024 * 1024 * 50 }, (err, stdout, stderr) => {
-    // Pastikan file benar-benar ada dan ukurannya > 0 byte sebelum dikirim!
     if (err || !fs.existsSync(tempFile) || fs.statSync(tempFile).size === 0) {
       console.error('Download gagal:', stderr || err);
       if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
-      return res.status(500).send(
-        'Gagal mengunduh file. Pastikan video bersifat publik dan coba lagi.'
-      );
+      return res.status(500).send('Gagal mengunduh file. Pastikan video bersifat publik.');
     }
-
-    console.log(`Selesai! Mengirim ${safeFilename} (${(fs.statSync(tempFile).size / (1024 * 1024)).toFixed(1)} MB)`);
 
     res.download(tempFile, safeFilename, (sendErr) => {
       fs.unlink(tempFile, () => {});
@@ -210,5 +204,4 @@ app.get('/api/download', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Server ZK Downloader aktif di http://localhost:${PORT}`);
-  console.log(`Engine yt-dlp: ${YTDLP_CMD}`);
 });
