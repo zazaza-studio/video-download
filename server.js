@@ -9,6 +9,11 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Endpoint ringan anti-tidur
+app.get('/ping', (req, res) => {
+  res.status(200).send('OK');
+});
+
 // Cari lokasi yt-dlp otomatis (Windows / Linux Docker)
 function getYtDlpCmd() {
   if (process.platform === 'win32') {
