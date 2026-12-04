@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZK Downloader — Download Video TikTok, IG, FB &amp; X Gratis Tanpa Batas</title>
-  <meta name="description" content="ZK Downloader adalah alat download video gratis tanpa batas dari TikTok tanpa watermark, Facebook, Instagram Reels, dan X (Twitter) dalam resolusi Full HD hingga MP3." />
+  <meta name="description" content="ZK Downloader adalah alat download video gratis tanpa batas dari TikTok tanpa watermark, Facebook, Instagram Reels, dan X (Twitter) dalam resolusi HD hingga MP3." />
   <meta name="keywords" content="ZK Downloader, download video gratis tanpa batas, download video tiktok tanpa watermark, download reels instagram, download video facebook, convert video ke mp3" />
   <meta name="robots" content="index, follow" />
 
@@ -19,7 +19,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "ZK Downloader",
-    "description": "Download Video Gratis Tanpa Batas dalam format MP4 HD (1080p, 720p) dan Audio.",
+    "description": "Download Video Gratis Tanpa Batas dalam format MP4 HD dan Audio.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "All",
     "offers": {
@@ -79,7 +79,7 @@
         <span class="px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">Facebook</span>
         <span class="px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">Instagram Reels</span>
         <span class="px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">X / Twitter</span>
-        <span class="px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">MP4 HD &amp; Audio</span>
+        <span class="px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">MP4 &amp; Audio</span>
       </div>
 
       <!-- Form Input -->
@@ -89,6 +89,7 @@
             id="urlInput"
             type="url"
             required
+            oninput="prefetchVideo(this.value)"
             aria-label="Tempel link video"
             placeholder="Tempel link video TikTok, IG, Facebook, atau X"
             class="flex-1 min-w-0 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base bg-transparent focus:outline-none placeholder-gray-400 dark:placeholder-gray-500"
@@ -102,14 +103,29 @@
           </button>
         </div>
 
-        <div class="mt-4 flex justify-center">
+        <!-- Baris Tombol Download dengan Statistik Kiri & Kanan -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <!-- Kiri: Penghitung Total Video Diunduh -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08] text-xs text-gray-600 dark:text-gray-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span><strong id="liveDownloadCount" class="font-bold text-gray-900 dark:text-white">1.284</strong> Video Diunduh</span>
+          </div>
+
+          <!-- Tengah: Tombol Utama Download -->
           <button
+            id="mainDownloadBtn"
             type="submit"
-            class="bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-sm sm:text-base px-10 py-3 rounded-xl transition inline-flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-blue-600/20"
+            class="bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-sm sm:text-base px-9 py-3 rounded-xl transition inline-flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-blue-600/20"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span>Download</span>
+            <span id="mainDownloadLabel">Download</span>
           </button>
+
+          <!-- Kanan: Status Server / Kecepatan -->
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08] text-xs text-gray-600 dark:text-gray-300">
+            <svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>Server <strong class="font-semibold text-blue-600 dark:text-blue-400">Aktif &bull; Cepat</strong></span>
+          </div>
         </div>
       </form>
 
@@ -154,7 +170,7 @@
           <strong>ZK Downloader</strong> adalah platform pengunduh video dan konverter audio berbasis web (<em>online video downloader</em>) yang dirancang agar siapa saja dapat menyimpan konten media sosial secara gratis, cepat, dan tanpa batasan harian. Tanpa perlu menginstal aplikasi tambahan di ponsel maupun memasang ekstensi browser, Anda cukup menempelkan tautan video publik dan langsung memilih format file yang diinginkan.
         </p>
         <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">
-          Mesin pemrosesan di balik ZK Downloader mendukung berbagai platform media sosial populer sekaligus, mulai dari <strong>TikTok tanpa watermark</strong>, <strong>Facebook Video &amp; Reels</strong>, <strong>Instagram Reels &amp; Post</strong>, hingga video dari <strong>X (Twitter)</strong>. Setiap tautan akan dianalisis secara otomatis untuk menampilkan daftar kualitas gambar yang tersedia beserta perkiraan ukuran file sebelum Anda memulai unduhan.
+          Mesin pemrosesan di balik ZK Downloader mendukung berbagai platform media sosial populer sekaligus, mulai dari <strong>TikTok tanpa watermark</strong>, <strong>Facebook Video &amp; Reels</strong>, <strong>Instagram Reels &amp; Post</strong>, hingga video dari <strong>X (Twitter)</strong>. Setiap tautan akan dianalisis secara otomatis untuk menampilkan pilihan kualitas yang pas untuk kebutuhan status maupun penyimpanan harian.
         </p>
         <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">
           Selain mengunduh video utuh dalam format <strong>MP4</strong> dengan jalur suara yang sudah lengkap, ZK Downloader juga menyediakan fitur <strong>ekstraksi audio (Audio Only)</strong>. Fitur ini sangat bermanfaat bagi pelajar, mahasiswa, maupun kreator konten yang ingin menyimpan rekaman materi, podcast edukatif, ceramah, atau musik latar agar dapat diputar kembali secara offline kapan saja tanpa menghabiskan kuota data seluler.
@@ -184,7 +200,7 @@
             <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 font-bold text-sm flex items-center justify-center mb-4">2</div>
             <h3 class="font-bold text-base sm:text-lg mb-2">Tempel &amp; Klik Download</h3>
             <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Tempel tautan ke kotak input <strong>ZK Downloader</strong> di bagian atas halaman ini, lalu klik tombol <strong>Download</strong> untuk melihat daftar resolusi MP4 dan opsi audio.
+              Tempel tautan ke kotak input <strong>ZK Downloader</strong> di bagian atas halaman ini, lalu klik tombol <strong>Download</strong> untuk melihat pilihan MP4 dan opsi audio.
             </p>
           </div>
 
@@ -192,7 +208,7 @@
             <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 font-bold text-sm flex items-center justify-center mb-4">3</div>
             <h3 class="font-bold text-base sm:text-lg mb-2">Pilih Kualitas &amp; Simpan</h3>
             <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Klik tombol <strong>Download</strong> pada resolusi pilihan Anda (1080p, 720p, 480p, 360p, atau Audio). File akan otomatis diproses dan tersimpan di folder unduhan perangkat Anda.
+              Klik tombol <strong>Download</strong> pada pilihan Kualitas Sedang, Hemat Kuota, atau Audio. File akan otomatis terunduh dan tersimpan di perangkat Anda.
             </p>
           </div>
         </div>
@@ -214,9 +230,9 @@
           </div>
 
           <div class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-7">
-            <h3 class="font-bold text-base mb-2">Pilihan Resolusi Lengkap</h3>
+            <h3 class="font-bold text-base mb-2">Cocok untuk Status &amp; Story</h3>
             <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Bebas menentukan kualitas gambar mulai dari 360p hemat kuota hingga 1080p Full HD tajam lengkap dengan audio jernih.
+              Tersedia pilihan Kualitas Sedang yang tajam dan Hemat Kuota dengan ukuran ringkas agar cepat diunggah kembali ke status harian.
             </p>
           </div>
 
@@ -270,7 +286,7 @@
               <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
             </summary>
             <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Buka video TikTok yang diinginkan, ketuk ikon <strong>Bagikan</strong> lalu pilih <strong>Salin Tautan</strong>. Tempel tautan tersebut ke kotak input ZK Downloader, klik <strong>Download</strong>, dan pilih resolusi video yang tersedia untuk menyimpannya tanpa tanda air.
+              Buka video TikTok yang diinginkan, ketuk ikon <strong>Bagikan</strong> lalu pilih <strong>Salin Tautan</strong>. Tempel tautan tersebut ke kotak input ZK Downloader, klik <strong>Download</strong>, dan pilih kualitas yang tersedia untuk menyimpannya tanpa tanda air.
             </p>
           </details>
 
@@ -300,17 +316,7 @@
               <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
             </summary>
             <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Tentu bisa. Setelah menempelkan link video dan menekan tombol Download, gulir ke bagian paling bawah daftar pilihan kualitas lalu klik tombol <strong>Download MP3</strong> untuk mengunduh trek audionya saja dengan ukuran file yang jauh lebih ringan.
-            </p>
-          </details>
-
-          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
-            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
-              <span>Mengapa beberapa tautan video gagal diproses atau tidak muncul?</span>
-              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
-            </summary>
-            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Hal ini biasanya terjadi jika video tersebut diatur sebagai <strong>Privat (Private)</strong>, berada di dalam grup tertutup, dibatasi usia/wilayah oleh pembuatnya, atau tautan yang disalin belum lengkap. Pastikan video dapat dibuka secara umum sebelum mengunduh.
+              Tentu bisa. Setelah menempelkan link video dan menekan tombol Download, klik tombol <strong>Download MP3</strong> untuk mengunduh trek audionya saja dengan ukuran file yang jauh lebih ringan.
             </p>
           </details>
         </div>
@@ -344,11 +350,31 @@
       localStorage.setItem('vidsave-theme', isDark ? 'dark' : 'light');
     }
 
+    // Muat penghitung unduhan live dari server
+    fetch('/api/stats')
+      .then((r) => r.json())
+      .then((s) => {
+        if (s && typeof s.totalDownloads === 'number') {
+          document.getElementById('liveDownloadCount').textContent = s.totalDownloads.toLocaleString('id-ID');
+        }
+      })
+      .catch(() => {});
+
+    // Pre-fetch: begitu link ditempel, server langsung mulai memproses di latar belakang!
+    let lastPrefetched = '';
+    function prefetchVideo(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url || !url.startsWith('http') || url === lastPrefetched) return;
+      lastPrefetched = url;
+      fetch(`/api/formats?url=${encodeURIComponent(url)}`).catch(() => {});
+    }
+
     async function pasteLink() {
       try {
         const text = await navigator.clipboard.readText();
         if (text) {
           document.getElementById('urlInput').value = text;
+          prefetchVideo(text);
         }
       } catch (e) {
         alert('Silakan tempel link secara manual (Ctrl+V).');
@@ -359,6 +385,12 @@
       e.preventDefault();
       const url = document.getElementById('urlInput').value.trim();
       if (!url) return;
+      prefetchVideo(url);
+      const btn = document.getElementById('mainDownloadBtn');
+      const label = document.getElementById('mainDownloadLabel');
+      btn.disabled = true;
+      btn.classList.add('opacity-80');
+      label.textContent = 'Memuat...';
       window.location.href = `/download.html?url=${encodeURIComponent(url)}`;
     }
 
