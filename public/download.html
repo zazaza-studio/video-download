@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pilih Resolusi Unduhan MP4 &amp; MP3 — ZK Downloader</title>
-  <meta name="description" content="Pilih kualitas resolusi video MP4 (1080p Full HD, 720p HD, 480p) atau ekstrak audio MP3 jernih secara gratis tanpa batas di ZK Downloader." />
+  <title>Pilih Resolusi Unduhan MP4 &amp; Audio — ZK Downloader</title>
+  <meta name="description" content="Pilih kualitas resolusi video MP4 (1080p Full HD, 720p HD, 480p) atau ekstrak audio jernih secara gratis tanpa batas di ZK Downloader." />
   <meta name="robots" content="noindex, follow" />
 
-  <!-- Logo ZK di Tab Browser (Favicon) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-weight='800' font-size='28'%3EZK%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -63,7 +62,6 @@
   <!-- Konten Utama -->
   <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-12 flex-1">
 
-    <!-- KOTAK HASIL DOWNLOAD PROPORSIONAL -->
     <div class="max-w-3xl mx-auto">
 
       <!-- State Loading -->
@@ -104,26 +102,8 @@
           </div>
         </section>
 
-        <!-- Kotak Perlakuan Khusus YouTube -->
-        <section id="youtubeNoticeBox" class="hidden bg-white dark:bg-[#131720] rounded-2xl border border-amber-300/60 dark:border-amber-500/25 p-5 sm:p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-2 text-xs font-semibold text-amber-600 dark:text-amber-400">
-                <span>Pratinjau Resmi YouTube</span>
-              </div>
-              <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                Sesuai kebijakan layanan YouTube, pengunduhan video langsung dinonaktifkan di server. Anda dapat menonton video aslinya langsung di YouTube atau mengunduh video publik dari <strong>TikTok, Instagram, Facebook, dan X</strong> di sini.
-              </p>
-            </div>
-            <a id="youtubeOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl transition inline-flex items-center justify-center gap-2 shrink-0">
-              <span>Buka di YouTube</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
-          </div>
-        </section>
-
         <!-- Daftar Pilihan Resolusi -->
-        <section id="resolutionSection" class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
+        <section class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
           <div class="px-5 py-3.5 border-b border-gray-100 dark:border-white/[0.07] flex items-center justify-between">
             <h2 class="font-bold text-sm sm:text-base">Pilih Kualitas &amp; Format Unduhan</h2>
             <span class="text-xs text-gray-400">Gratis &bull; Tanpa Batas</span>
@@ -148,12 +128,12 @@
 
       <!-- Artikel Panduan Pemilihan Resolusi -->
       <article class="w-full bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-10 leading-relaxed">
-        <h2 class="text-xl sm:text-2xl font-bold mb-4">Panduan Lengkap Memilih Resolusi Video MP4 &amp; Audio MP3 di ZK Downloader</h2>
+        <h2 class="text-xl sm:text-2xl font-bold mb-4">Panduan Lengkap Memilih Resolusi Video MP4 &amp; Audio di ZK Downloader</h2>
         <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">
           Setiap tautan video yang Anda tempelkan ke <strong>ZK Downloader</strong> akan dianalisis secara otomatis untuk menampilkan seluruh opsi kualitas gambar dan suara yang disediakan oleh platform sumber. Memilih resolusi yang tepat membantu Anda menghemat kuota internet sekaligus menjaga ruang penyimpanan perangkat tetap lega.
         </p>
         <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-6">
-          Seluruh pilihan unduhan video di atas sudah dilengkapi dengan jalur audio yang digabungkan secara otomatis menggunakan standar kontainer <strong>MP4</strong> agar dapat langsung diputar di berbagai pemutar media HP Android, iPhone, Windows, maupun macOS tanpa perlu konversi tambahan.
+          Seluruh pilihan unduhan video di atas sudah dilengkapi dengan jalur audio dalam kontainer <strong>MP4</strong> agar dapat langsung diputar di berbagai pemutar media HP Android, iPhone, Windows, maupun macOS tanpa perlu konversi tambahan.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs sm:text-sm">
@@ -181,7 +161,7 @@
           <div class="p-5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
             <h3 class="font-bold text-gray-900 dark:text-white text-base mb-1.5">Audio Only (Suara Saja)</h3>
             <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
-              Mengekstrak trek audio jernih tanpa gambar video, praktis untuk menyimpan podcast, rekaman kuliah, ceramah, maupun musik latar secara offline.
+              Mengekstrak trek audio jernih tanpa gambar video, praktis untuk menyimpan podcast, rekaman materi, ceramah, maupun musik latar secara offline.
             </p>
           </div>
         </div>
@@ -259,7 +239,7 @@
     const videoUrl = params.get('url');
 
     function formatDuration(sec) {
-      if (!sec || isNaN(sec)) return 'PREVIEW';
+      if (!sec || isNaN(sec)) return 'HD';
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
@@ -286,21 +266,12 @@
           throw new Error(data.error || 'Gagal memuat info video.');
         }
 
-        document.title = `${data.title} — ZK Downloader`;
+        document.title = `Download ${data.title} — ZK Downloader`;
         document.getElementById('thumbImg').src = data.thumbnail || 'https://placehold.co/600x400/131720/9ca3af?text=ZK+Downloader';
         document.getElementById('durationBadge').textContent = formatDuration(data.duration);
         document.getElementById('platformBadge').textContent = data.platform;
         document.getElementById('videoTitle').textContent = data.title;
         document.getElementById('videoAuthor').textContent = data.uploader;
-
-        if (data.isYoutubePreview) {
-          document.getElementById('resolutionSection').classList.add('hidden');
-          document.getElementById('youtubeNoticeBox').classList.remove('hidden');
-          document.getElementById('youtubeOriginalLink').href = videoUrl;
-          document.getElementById('loadingState').classList.add('hidden');
-          document.getElementById('resultContent').classList.remove('hidden');
-          return;
-        }
 
         const listEl = document.getElementById('resolutionList');
         listEl.innerHTML = '';
