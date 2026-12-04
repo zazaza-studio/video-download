@@ -1,237 +1,397 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All-in-One Social Media Video Downloader Gratis</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZK Downloader — Download Video Gratis Tanpa Batas (MP4 HD &amp; MP3)</title>
+  <meta name="description" content="ZK Downloader adalah alat download video gratis tanpa batas dari YouTube, TikTok tanpa watermark, Facebook, Instagram Reels, dan X (Twitter) dalam resolusi 1080p Full HD, 720p, hingga MP3." />
+  <meta name="keywords" content="ZK Downloader, download video gratis tanpa batas, download video tiktok tanpa watermark, download video youtube mp4 hd, download reels instagram, convert video ke mp3" />
+  <meta name="robots" content="index, follow" />
 
-  <!-- Navbar Sederhana -->
-  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-10">
-    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="font-bold text-lg tracking-tight text-sky-400">
-        ⚡ VidSave<span class="text-white">Pro</span>
-      </div>
-      <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1 rounded-full">Gratis & Cepat</span>
+  <!-- Logo ZK di Tab Browser (Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-weight='800' font-size='28'%3EZK%3C/text%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZK Downloader — Download Video Gratis Tanpa Batas" />
+  <meta property="og:description" content="Unduh video HD 1080p, 720p, dan audio MP3 dengan cepat, aman, dan gratis tanpa perlu instal aplikasi." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZK Downloader",
+    "description": "Download Video Gratis Tanpa Batas dalam format MP4 HD (1080p, 720p) dan MP3.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "IDR"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased bg-[#FAFAFA] text-gray-900 dark:bg-[#0B0D11] dark:text-gray-100 transition-colors">
+
+  <!-- Navbar Atas Full Width -->
+  <header class="w-full border-b border-gray-200/70 dark:border-white/[0.08] bg-white/85 dark:bg-[#0B0D11]/85 backdrop-blur-md sticky top-0 z-20">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group" title="ZK Downloader Beranda">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shrink-0">
+          ZK
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-base sm:text-lg tracking-tight leading-none">ZK Downloader</span>
+          <span class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Download Video Gratis Tanpa Batas</span>
+        </div>
+      </a>
+
+      <button onclick="toggleTheme()" aria-label="Ganti Tema Gelap atau Terang" class="p-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition cursor-pointer" title="Ganti Tema">
+        <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg class="w-4 h-4 block dark:hidden text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
     </div>
   </header>
 
-  <!-- Konten Utama -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-10">
-    
-    <!-- Menu Tab Platform -->
-    <div class="flex flex-wrap justify-center gap-2 mb-6" id="tabContainer">
-      <button onclick="pilihTab('twitter')" id="tab-twitter" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-sky-500 text-white shadow-lg shadow-sky-500/25">
-        X / Twitter
-      </button>
-      <button onclick="pilihTab('tiktok')" id="tab-tiktok" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
-        TikTok
-      </button>
-      <button onclick="pilihTab('instagram')" id="tab-instagram" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
-        Instagram
-      </button>
-      <button onclick="pilihTab('facebook')" id="tab-facebook" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
-        Facebook
-      </button>
-      <button onclick="pilihTab('youtube')" id="tab-youtube" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
-        YouTube
-      </button>
-    </div>
+  <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-12 flex-1">
 
-    <!-- Kotak Downloader Utama -->
-    <div class="bg-slate-900 p-6 md:p-8 rounded-2xl shadow-2xl border border-slate-800">
-      <h1 id="judulHalaman" class="text-2xl md:text-3xl font-bold text-center mb-2">
-        Downloader Video X / Twitter
+    <!-- HERO SECTION -->
+    <section class="max-w-3xl mx-auto text-center pt-1 pb-12">
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 leading-tight">
+        Download Video Gratis Tanpa Batas
       </h1>
-      <p id="subjudulHalaman" class="text-slate-400 text-sm text-center mb-6">
-        Unduh video dan GIF dari X / Twitter ke format MP4 kualitas HD gratis.
+      <p class="text-gray-600 dark:text-gray-400 text-sm sm:text-base max-w-xl mx-auto mb-6 leading-relaxed">
+        Simpan video favoritmu dari YouTube, TikTok tanpa watermark, Facebook, Instagram Reels, hingga X (Twitter) dalam hitungan detik langsung dari browser.
       </p>
 
-      <div class="flex flex-col sm:flex-row gap-2">
-        <input 
-          type="text" 
-          id="urlInput" 
-          placeholder="https://x.com/username/status/..." 
-          class="flex-1 px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-700 focus:outline-none focus:border-sky-500 text-sm"
-        >
-        <button 
-          onclick="ambilVideo()" 
-          id="btnAmbil"
-          class="bg-sky-500 hover:bg-sky-600 font-semibold px-7 py-3.5 rounded-xl transition cursor-pointer shrink-0"
-        >
-          Ambil Video
+      <!-- Badge Platform di Atas Kotak Link Video -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-5 text-xs text-gray-500 dark:text-gray-400">
+        <span class="px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">YouTube Full HD</span>
+        <span class="px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">TikTok Tanpa Watermark</span>
+        <span class="px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">Facebook</span>
+        <span class="px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">Instagram Reels</span>
+        <span class="px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">X / Twitter</span>
+      </div>
+
+      <!-- Form Input -->
+      <form onsubmit="goToDownloadPage(event)" class="w-full">
+        <div class="flex items-stretch w-full bg-white dark:bg-[#131720] rounded-xl border border-gray-300 dark:border-white/15 shadow-lg shadow-black/5 dark:shadow-black/30 overflow-hidden focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition">
+          <input
+            id="urlInput"
+            type="url"
+            required
+            aria-label="Tempel link video"
+            placeholder="Tempel link video"
+            class="flex-1 min-w-0 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base bg-transparent focus:outline-none placeholder-gray-400 dark:placeholder-gray-500"
+          />
+          <button
+            type="button"
+            onclick="pasteLink()"
+            class="px-4 sm:px-6 bg-gray-100 dark:bg-white/[0.08] hover:bg-gray-200 dark:hover:bg-white/[0.14] text-gray-700 dark:text-gray-200 text-xs sm:text-sm font-semibold border-l border-gray-200 dark:border-white/10 transition cursor-pointer shrink-0"
+          >
+            Tempel
+          </button>
+        </div>
+
+        <!-- Tombol Download Ukuran Pendek di Tengah -->
+        <div class="mt-4 flex justify-center">
+          <button
+            type="submit"
+            class="bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-sm sm:text-base px-10 py-3 rounded-xl transition inline-flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-blue-600/20"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Download</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Tombol Bagikan: WA, FB, X, Tele, Salin Link -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs">
+        <span class="text-gray-500 dark:text-gray-400 font-medium mr-1">Bagikan:</span>
+
+        <button type="button" onclick="shareSocial('wa')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:border-emerald-500/50 hover:text-emerald-600 dark:hover:text-emerald-400 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-emerald-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>WhatsApp</span>
         </button>
-      </div>
 
-      <!-- Status Loading / Error -->
-      <div id="status" class="mt-4 text-center text-sm text-slate-300 hidden"></div>
+        <button type="button" onclick="shareSocial('fb')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-blue-500" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+          <span>Facebook</span>
+        </button>
 
-      <!-- Kotak Hasil -->
-      <div id="hasil" class="mt-6 hidden bg-slate-950 p-5 rounded-xl border border-slate-800 text-center">
-        <span id="badgePlatform" class="inline-block text-xs font-semibold uppercase tracking-wider bg-sky-500/20 text-sky-400 px-3 py-1 rounded-full mb-3"></span>
-        <img id="thumb" src="" alt="Thumbnail" class="w-full max-h-64 object-cover rounded-lg mb-4 hidden">
-        <p id="judul" class="text-sm font-medium mb-5 line-clamp-2 text-slate-200"></p>
-        <a 
-          id="linkDownload" 
-          href="#" 
-          class="inline-block w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 px-4 rounded-xl transition shadow-lg shadow-emerald-500/20"
-        >
-          ⬇ Download MP4 Sekarang
-        </a>
-      </div>
-    </div>
+        <button type="button" onclick="shareSocial('x')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:border-gray-400 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>X</span>
+        </button>
 
-    <!-- Bagian Konten SEO / Panduan (Berguna untuk Ranking Google & AdSense) -->
-    <section class="mt-12 bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 md:p-8 space-y-6 text-slate-300 text-sm leading-relaxed">
-      <div>
-        <h2 id="judulPanduan" class="text-lg font-bold text-white mb-2">Cara Download Video X / Twitter Online</h2>
-        <p id="deskripsiPanduan">
-          Alat ini memudahkan kamu menyimpan video favorit dari X (sebelumnya Twitter) langsung ke galeri HP atau komputer tanpa perlu install aplikasi tambahan.
-        </p>
-      </div>
+        <button type="button" onclick="shareSocial('tele')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:border-sky-500/50 hover:text-sky-500 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-sky-500" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          <span>Telegram</span>
+        </button>
 
-      <div class="grid sm:grid-cols-3 gap-4 pt-2">
-        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-          <div class="text-sky-400 font-bold mb-1">1. Salin Link</div>
-          <p class="text-xs text-slate-400">Buka aplikasi atau web media sosial, klik tombol Bagikan (Share), lalu pilih Salin Tautan.</p>
-        </div>
-        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-          <div class="text-sky-400 font-bold mb-1">2. Tempel URL</div>
-          <p class="text-xs text-slate-400">Pilih tab platform yang sesuai di atas, lalu tempel link pada kolom yang tersedia.</p>
-        </div>
-        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-          <div class="text-sky-400 font-bold mb-1">3. Unduh MP4</div>
-          <p class="text-xs text-slate-400">Klik tombol Ambil Video dan tekan Download MP4 untuk menyimpannya ke perangkatmu.</p>
-        </div>
+        <button type="button" id="copyShareBtn" onclick="shareSocial('copy')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span id="copyShareText">Salin Link</span>
+        </button>
       </div>
     </section>
 
+    <!-- KONTEN SEO FULL LEBAR LAYAR -->
+    <div class="w-full space-y-10">
+
+      <!-- KONTEN SEO 1: ARTIKEL UTAMA YANG LENGKAP & INFORMATIF -->
+      <article class="w-full bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-10 leading-relaxed">
+        <h2 class="text-xl sm:text-2xl font-bold mb-4">Apa Itu ZK Downloader dan Bagaimana Cara Kerjanya?</h2>
+        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">
+          <strong>ZK Downloader</strong> adalah platform pengunduh video dan konverter audio berbasis web (<em>online video downloader</em>) yang dirancang agar siapa saja dapat menyimpan konten media dari internet secara gratis, cepat, dan tanpa batasan harian. Tanpa perlu menginstal aplikasi tambahan di ponsel maupun memasang ekstensi browser yang berisiko memperlambat kinerja perangkat, Anda cukup menempelkan tautan video publik dan langsung memilih format file yang diinginkan.
+        </p>
+        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">
+          Mesin pemrosesan di balik ZK Downloader mendukung berbagai platform populer sekaligus, mulai dari <strong>YouTube (resolusi standar hingga 1080p Full HD)</strong>, <strong>TikTok tanpa watermark</strong>, <strong>Facebook Video &amp; Reels</strong>, <strong>Instagram Reels &amp; Post</strong>, hingga video dari <strong>X (Twitter)</strong>. Setiap tautan akan dianalisis secara otomatis untuk menampilkan daftar kualitas gambar yang tersedia beserta perkiraan ukuran file sebelum Anda memulai unduhan.
+        </p>
+        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">
+          Selain mengunduh video utuh dalam format <strong>MP4</strong> dengan jalur suara yang sudah digabungkan secara otomatis, ZK Downloader juga menyediakan fitur <strong>ekstraksi audio (Audio Only)</strong>. Fitur ini sangat bermanfaat bagi pelajar, mahasiswa, maupun kreator konten yang ingin menyimpan rekaman materi kuliah, podcast edukatif, ceramah, atau musik latar agar dapat diputar kembali secara offline kapan saja tanpa menghabiskan kuota data seluler.
+        </p>
+        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300">
+          Dari sisi keamanan dan privasi, seluruh proses pengunduhan di <strong>ZK Downloader</strong> berjalan tanpa mewajibkan pembuatan akun, tanpa meminta akses login media sosial Anda, dan tanpa menyimpan riwayat tautan pengguna. Berkas sementara yang diproses di server akan langsung dihapus secara otomatis segera setelah file terkirim ke perangkat Anda.
+        </p>
+      </article>
+
+      <!-- KONTEN SEO 2: PANDUAN 3 LANGKAH -->
+      <section id="cara-download" class="w-full scroll-mt-20">
+        <div class="text-center mb-8">
+          <h2 class="text-xl sm:text-2xl font-bold mb-2">Cara Download Video di ZK Downloader</h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Hanya butuh tiga langkah sederhana di HP Android, iPhone, maupun PC.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-8">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 font-bold text-sm flex items-center justify-center mb-4">1</div>
+            <h3 class="font-bold text-base sm:text-lg mb-2">Salin Tautan Video</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Buka video yang ingin disimpan di YouTube, TikTok, Facebook, Instagram, atau X, tekan tombol <strong>Bagikan (Share)</strong>, lalu pilih <strong>Salin Tautan (Copy Link)</strong>.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-8">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 font-bold text-sm flex items-center justify-center mb-4">2</div>
+            <h3 class="font-bold text-base sm:text-lg mb-2">Tempel &amp; Klik Download</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Tempel tautan ke kotak input <strong>ZK Downloader</strong> di bagian atas halaman ini, lalu klik tombol <strong>Download</strong> untuk melihat daftar resolusi MP4 dan opsi audio.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-8">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 font-bold text-sm flex items-center justify-center mb-4">3</div>
+            <h3 class="font-bold text-base sm:text-lg mb-2">Pilih Kualitas &amp; Simpan</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Klik tombol <strong>Download</strong> pada resolusi pilihan Anda (1080p, 720p, 480p, 360p, atau Audio). File akan otomatis diproses dan tersimpan di folder unduhan perangkat Anda.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KONTEN SEO 3: KEUNGGULAN -->
+      <section id="fitur" class="w-full scroll-mt-20">
+        <div class="text-center mb-8">
+          <h2 class="text-xl sm:text-2xl font-bold mb-2">Mengapa Memilih ZK Downloader?</h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Dirancang ringan, cepat, dan menghormati privasi pengguna.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-7">
+            <h3 class="font-bold text-base mb-2">Gratis Tanpa Batas Kuota</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Unduh sebanyak mungkin video setiap hari tanpa biaya langganan, tanpa registrasi akun, dan tanpa pembatasan jumlah file harian.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-7">
+            <h3 class="font-bold text-base mb-2">Pilihan Resolusi Lengkap</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Bebas menentukan kualitas gambar mulai dari 144p dan 360p hemat kuota hingga 1080p Full HD tajam lengkap dengan audio jernih.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-7">
+            <h3 class="font-bold text-base mb-2">Ekstrak Audio Sekali Klik</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Butuh suaranya saja? Tersedia opsi pengunduhan trek audio tanpa video untuk mendengarkan podcast, materi belajar, atau musik offline.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-7">
+            <h3 class="font-bold text-base mb-2">Aman &amp; Tanpa Riwayat</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Semua file sementara otomatis dihapus dari server segera setelah proses pengunduhan selesai. Privasi tautan Anda terjaga sepenuhnya.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KONTEN SEO 4: FAQ LENGKAP (8 PERTANYAAN RELEVAN) -->
+      <section id="faq" class="w-full scroll-mt-20">
+        <div class="text-center mb-8">
+          <h2 class="text-xl sm:text-2xl font-bold mb-2">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Jawaban lengkap seputar cara penggunaan, format file, dan dukungan perangkat di ZK Downloader.</p>
+        </div>
+
+        <div class="space-y-3">
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
+            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Apakah ZK Downloader benar-benar gratis dan tanpa batas unduhan?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Ya, ZK Downloader 100% gratis digunakan tanpa biaya langganan, tanpa kuota harian, dan tanpa perlu membuat akun maupun login terlebih dahulu.
+            </p>
+          </details>
+
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
+            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Platform media sosial apa saja yang didukung oleh ZK Downloader?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Anda dapat mengunduh video publik dari YouTube, TikTok (mendukung unduhan bersih tanpa watermark), Facebook, Instagram (Reels maupun video feed), serta X (Twitter).
+            </p>
+          </details>
+
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
+            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Bagaimana cara download video TikTok tanpa watermark di sini?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Buka video TikTok yang diinginkan, ketuk ikon <strong>Bagikan</strong> lalu pilih <strong>Salin Tautan</strong>. Tempel tautan tersebut ke kotak input ZK Downloader, klik <strong>Download</strong>, dan pilih resolusi video yang tersedia untuk menyimpannya tanpa tanda air.
+            </p>
+          </details>
+
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
+            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Mengapa video 1080p Full HD membutuhkan waktu proses beberapa detik?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Pada platform seperti YouTube, jalur gambar beresolusi tinggi (1080p ke atas) dan jalur audio disimpan secara terpisah. Server ZK Downloader otomatis menggabungkan keduanya menjadi satu file MP4 utuh agar suaranya tetap sinkron saat diputar.
+            </p>
+          </details>
+
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
+            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Bisakah ZK Downloader digunakan di HP Android dan iPhone?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Bisa. Tampilan ZK Downloader sudah dioptimalkan untuk layar ponsel maupun komputer, sehingga dapat dijalankan langsung melalui Google Chrome, Safari, Firefox, atau browser bawaan HP tanpa perlu menginstal aplikasi.
+            </p>
+          </details>
+
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
+            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Di mana lokasi file video atau audio yang sudah selesai diunduh?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Secara otomatis, browser akan menyimpan seluruh hasil unduhan ke dalam folder <strong>Downloads (Unduhan)</strong> di penyimpanan internal HP maupun komputer Anda, dan langsung muncul di galeri atau pemutar media.
+            </p>
+          </details>
+
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
+            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Apakah bisa mengunduh suaranya saja (Audio Only) tanpa video?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Tentu bisa. Setelah menempelkan link video dan menekan tombol Download, gulir ke bagian paling bawah daftar pilihan kualitas lalu klik tombol <strong>Download MP3</strong> untuk mengunduh trek audionya saja dengan ukuran file yang jauh lebih ringan.
+            </p>
+          </details>
+
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
+            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Mengapa beberapa tautan video gagal diproses atau tidak muncul?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Hal ini biasanya terjadi jika video tersebut diatur sebagai <strong>Privat (Private)</strong>, berada di dalam grup tertutup, dibatasi usia/wilayah oleh pembuatnya, atau tautan yang disalin belum lengkap. Pastikan video dapat dibuka secara umum sebelum mengunduh.
+            </p>
+          </details>
+        </div>
+      </section>
+
+    </div>
+
   </main>
 
-  <!-- Footer & Disclaimer (Penting untuk Kepatuhan Kebijakan Iklan) -->
-  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500 px-4">
-    <p class="max-w-2xl mx-auto mb-2">
-      Disclaimer: Layanan ini tidak menyimpan file video maupun konten berhak cipta di server kami. Semua video diunduh langsung dari server CDN resmi masing-masing platform untuk penggunaan pribadi.
-    </p>
-    <p>&copy; 2026 VidSavePro. All rights reserved.</p>
+  <!-- Footer Full Width -->
+  <footer class="mt-14 border-t border-gray-200/70 dark:border-white/[0.08] bg-white dark:bg-[#0B0D11]">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-400 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-2.5">
+        <div class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-[11px] shrink-0">ZK</div>
+        <span>&copy; 2026 ZK Downloader &mdash; Dibuat oleh Zazaza Studio.</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+        <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Beranda</a>
+        <a href="/privacy.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Kebijakan Privasi</a>
+        <a href="/terms.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Ketentuan Layanan</a>
+      </div>
+    </div>
   </footer>
 
   <script>
-    // Konfigurasi teks & warna untuk masing-masing tab medsos
-    const dataTab = {
-      twitter: {
-        judul: 'Downloader Video X / Twitter',
-        subjudul: 'Unduh video dan GIF dari X / Twitter ke format MP4 kualitas HD gratis.',
-        placeholder: 'https://x.com/username/status/...',
-        panduanJudul: 'Cara Download Video X / Twitter Online',
-        panduanTeks: 'Alat ini memudahkan kamu menyimpan video favorit dari X (sebelumnya Twitter) langsung ke galeri HP atau komputer tanpa perlu install aplikasi tambahan.',
-        warnaAktif: 'bg-sky-500'
-      },
-      tiktok: {
-        judul: 'Downloader Video TikTok Tanpa Watermark',
-        subjudul: 'Simpan video TikTok bersih tanpa tanda air (watermark) dengan kualitas jernih.',
-        placeholder: 'https://www.tiktok.com/@username/video/...',
-        panduanJudul: 'Cara Download Video TikTok MP4 Tanpa Watermark',
-        panduanTeks: 'Cukup tempel tautan video TikTok publik di atas untuk mendapatkan file MP4 bersih yang siap ditonton offline atau diedit ulang.',
-        warnaAktif: 'bg-pink-600'
-      },
-      instagram: {
-        judul: 'Downloader Video & Reels Instagram',
-        subjudul: 'Download Instagram Reels, video feed, dan IGTV langsung ke galeri.',
-        placeholder: 'https://www.instagram.com/reel/...',
-        panduanJudul: 'Cara Download Instagram Reels Online',
-        panduanTeks: 'Simpan konten Reels inspiratif dari akun Instagram publik dengan cepat dalam format MP4 standar yang kompatibel di semua perangkat.',
-        warnaAktif: 'bg-purple-600'
-      },
-      facebook: {
-        judul: 'Downloader Video & Reels Facebook',
-        subjudul: 'Unduh video publik dan Facebook Reels dalam kualitas standar maupun HD.',
-        placeholder: 'https://www.facebook.com/watch/?v=...',
-        panduanJudul: 'Cara Download Video Facebook ke HP & PC',
-        panduanTeks: 'Salin tautan postingan video Facebook publik dan unduh langsung tanpa harus login ke akun terlebih dahulu.',
-        warnaAktif: 'bg-blue-600'
-      },
-      youtube: {
-        judul: 'Downloader Video & Shorts YouTube',
-        subjudul: 'Simpan video YouTube dan YouTube Shorts ke format MP4 dengan cepat.',
-        placeholder: 'https://www.youtube.com/watch?v=... atau https://youtube.com/shorts/...',
-        panduanJudul: 'Cara Download Video YouTube & Shorts',
-        panduanTeks: 'Masukkan tautan video YouTube atau Shorts di kolom di atas untuk mengunduh salinan video langsung ke penyimpanan lokal kamu.',
-        warnaAktif: 'bg-red-600'
-      }
-    };
-
-    function pilihTab(platform) {
-      const info = dataTab[platform];
-      if (!info) return;
-
-      // Reset semua tombol tab ke warna abu-abu
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700';
-      });
-
-      // Warnai tab yang dipilih
-      const activeBtn = document.getElementById('tab-' + platform);
-      activeBtn.className = `tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition ${info.warnaAktif} text-white shadow-lg`;
-
-      // Ubah teks halaman sesuai platform
-      document.getElementById('judulHalaman').innerText = info.judul;
-      document.getElementById('subjudulHalaman').innerText = info.subjudul;
-      document.getElementById('urlInput').placeholder = info.placeholder;
-      document.getElementById('judulPanduan').innerText = info.panduanJudul;
-      document.getElementById('deskripsiPanduan').innerText = info.panduanTeks;
-
-      // Bersihkan input dan hasil sebelumnya
-      document.getElementById('urlInput').value = '';
-      document.getElementById('hasil').classList.add('hidden');
-      document.getElementById('status').classList.add('hidden');
+    if (localStorage.getItem('vidsave-theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('vidsave-theme', isDark ? 'dark' : 'light');
     }
 
-    async function ambilVideo() {
-      const url = document.getElementById('urlInput').value.trim();
-      const status = document.getElementById('status');
-      const hasil = document.getElementById('hasil');
-      const btn = document.getElementById('btnAmbil');
-
-      if (!url) return alert('Paste link videonya dulu bro!');
-
-      btn.disabled = true;
-      btn.innerText = 'Memproses...';
-      status.innerText = 'Sedang mencari video... (tunggu 3-6 detik)';
-      status.classList.remove('hidden');
-      hasil.classList.add('hidden');
-
+    async function pasteLink() {
       try {
-        const res = await fetch('/api/download', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url })
-        });
-        const data = await res.json();
-
-        if (!res.ok) throw new Error(data.error || 'Terjadi kesalahan');
-
-        document.getElementById('judul').innerText = data.title;
-        document.getElementById('badgePlatform').innerText = data.platform;
-        document.getElementById('linkDownload').href = data.downloadUrl;
-        
-        const thumb = document.getElementById('thumb');
-        if (data.thumbnail) {
-          thumb.src = data.thumbnail;
-          thumb.classList.remove('hidden');
-        } else {
-          thumb.classList.add('hidden');
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          document.getElementById('urlInput').value = text;
         }
+      } catch (e) {
+        alert('Silakan tempel link secara manual (Ctrl+V).');
+      }
+    }
 
-        status.classList.add('hidden');
-        hasil.classList.remove('hidden');
-      } catch (err) {
-        status.innerText = '❌ ' + err.message;
-      } finally {
-        btn.disabled = false;
-        btn.innerText = 'Ambil Video';
+    function goToDownloadPage(e) {
+      e.preventDefault();
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) return;
+      window.location.href = `/download.html?url=${encodeURIComponent(url)}`;
+    }
+
+    function shareSocial(platform) {
+      const pageUrl = encodeURIComponent(window.location.origin);
+      const text = encodeURIComponent('ZK Downloader — Download Video Gratis Tanpa Batas (MP4 Full HD & MP3): ');
+
+      if (platform === 'wa') {
+        window.open(`https://api.whatsapp.com/send?text=${text}${pageUrl}`, '_blank');
+      } else if (platform === 'fb') {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`, '_blank');
+      } else if (platform === 'x') {
+        window.open(`https://twitter.com/intent/tweet?text=${text}&url=${pageUrl}`, '_blank');
+      } else if (platform === 'tele') {
+        window.open(`https://t.me/share/url?url=${pageUrl}&text=${text}`, '_blank');
+      } else if (platform === 'copy') {
+        navigator.clipboard.writeText(window.location.origin).then(() => {
+          const label = document.getElementById('copyShareText');
+          label.textContent = 'Tersalin!';
+          setTimeout(() => { label.textContent = 'Salin Link'; }, 2000);
+        });
       }
     }
   </script>
