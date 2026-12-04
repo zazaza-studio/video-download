@@ -44,35 +44,16 @@ function isYoutubeUrl(rawUrl) {
 }
 
 // 1. Ambil Detail Video & Daftar Resolusi
-app.get('/api/formats', async (req, res) => {
+app.get('/api/formats', (req, res) => {
   const videoUrl = req.query.url;
   if (!videoUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
 
-  // Perlakuan khusus YouTube: ambil metadata & preview resmi via oEmbed
   if (isYoutubeUrl(videoUrl)) {
-    try {
-      const oembedRes = await fetch(
-        `https://www.youtube.com/oembed?url=${encodeURIComponent(videoUrl)}&format=json`
-      );
-      if (!oembedRes.ok) {
-        return res.status(400).json({ error: 'Video YouTube tidak ditemukan atau bersifat privat.' });
-      }
-      const data = await oembedRes.json();
-      return res.json({
-        title: data.title || 'Video YouTube',
-        thumbnail: data.thumbnail_url || '',
-        duration: 0,
-        uploader: data.author_name || 'Channel YouTube',
-        platform: 'YouTube',
-        isYoutubePreview: true,
-        formats: []
-      });
-    } catch {
-      return res.status(500).json({ error: 'Gagal memuat pratinjau YouTube.' });
-    }
+    return res.status(400).json({
+      error: 'Platform ini tidak didukung. Silakan gunakan tautan dari TikTok, Instagram, Facebook, atau X (Twitter).'
+    });
   }
 
-  // Platform lain (TikTok, IG, Facebook, X)
   execFile(
     YTDLP_CMD,
     ['--dump-single-json', '--no-playlist', '--no-warnings', '--force-ipv4', videoUrl],
@@ -81,7 +62,7 @@ app.get('/api/formats', async (req, res) => {
       if (err) {
         console.error('yt-dlp error:', stderr || err.message);
         return res.status(500).json({
-          error: 'Gagal mengambil data video. Pastikan tautan bersifat publik.'
+          error: 'Gagal mengambil data video. Pastikan tautan berasal dari TikTok, Instagram, Facebook, atau X dan bersifat publik.'
         });
       }
 
@@ -126,7 +107,6 @@ app.get('/api/formats', async (req, res) => {
           duration: info.duration || 0,
           uploader: info.uploader || info.channel || 'Kreator',
           platform: info.extractor_key || 'Video',
-          isYoutubePreview: false,
           formats
         });
       } catch {
@@ -136,14 +116,13 @@ app.get('/api/formats', async (req, res) => {
   );
 });
 
-// 2. Eksekusi Download Cepat (Prioritas Single-File MP4 tanpa merge berat)
+// 2. Eksekusi Download Cepat
 app.get('/api/download', (req, res) => {
   const videoUrl = req.query.url;
   const height = req.query.height;
 
-  if (!videoUrl) return res.status(400).send('URL tidak valid.');
-  if (isYoutubeUrl(videoUrl)) {
-    return res.status(400).send('Pengunduhan langsung tidak tersedia untuk tautan YouTube.');
+  if (!videoUrl || isYoutubeUrl(videoUrl)) {
+    return res.status(400).send('URL tidak didukung.');
   }
 
   const env = getEnvWithFfmpeg();
