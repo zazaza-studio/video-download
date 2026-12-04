@@ -103,26 +103,26 @@
           </button>
         </div>
 
-        <!-- Baris Tombol Download dengan Statistik Kiri & Kanan -->
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-          <!-- Kiri: Penghitung Total Video Diunduh -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08] text-xs text-gray-600 dark:text-gray-300">
+        <!-- Baris Rata Kiri - Tengah - Kanan Sejajar Kotak Input -->
+        <div class="mt-4 w-full flex flex-col sm:flex-row items-center justify-between gap-3">
+          <!-- Rata Kiri: Penghitung Asli (Mulai dari 0) -->
+          <div class="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#131720] border border-gray-200/80 dark:border-white/[0.08] text-xs text-gray-600 dark:text-gray-300">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span><strong id="liveDownloadCount" class="font-bold text-gray-900 dark:text-white">1.284</strong> Video Diunduh</span>
+            <span><strong id="liveDownloadCount" class="font-bold text-gray-900 dark:text-white">0</strong> Video Diunduh</span>
           </div>
 
           <!-- Tengah: Tombol Utama Download -->
           <button
             id="mainDownloadBtn"
             type="submit"
-            class="bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-sm sm:text-base px-9 py-3 rounded-xl transition inline-flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-blue-600/20"
+            class="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-sm sm:text-base px-10 py-3 rounded-xl transition inline-flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-blue-600/20"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span id="mainDownloadLabel">Download</span>
           </button>
 
-          <!-- Kanan: Status Server / Kecepatan -->
-          <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08] text-xs text-gray-600 dark:text-gray-300">
+          <!-- Rata Kanan: Status Server -->
+          <div class="w-full sm:w-auto inline-flex items-center justify-center sm:justify-end gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-[#131720] border border-gray-200/80 dark:border-white/[0.08] text-xs text-gray-600 dark:text-gray-300">
             <svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             <span>Server <strong class="font-semibold text-blue-600 dark:text-blue-400">Aktif &bull; Cepat</strong></span>
           </div>
@@ -350,7 +350,6 @@
       localStorage.setItem('vidsave-theme', isDark ? 'dark' : 'light');
     }
 
-    // Muat penghitung unduhan live dari server
     fetch('/api/stats')
       .then((r) => r.json())
       .then((s) => {
@@ -360,7 +359,6 @@
       })
       .catch(() => {});
 
-    // Pre-fetch: begitu link ditempel, server langsung mulai memproses di latar belakang!
     let lastPrefetched = '';
     function prefetchVideo(rawUrl) {
       const url = (rawUrl || '').trim();
