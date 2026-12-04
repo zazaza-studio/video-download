@@ -9,11 +9,11 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Penghitung statistik ringan (dimulai dari angka dasar agar terlihat aktif + bertambah real-time)
+// Penghitung statistik asli (mulai dari 0 murni, aman untuk Google AdSense)
 const stats = {
   startedAt: new Date().toISOString(),
-  totalChecks: 1420,
-  totalDownloads: 1284,
+  totalChecks: 0,
+  totalDownloads: 0,
   byPlatform: {},
   recentLogs: []
 };
