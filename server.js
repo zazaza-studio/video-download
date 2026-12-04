@@ -43,7 +43,7 @@ function isYoutubeUrl(rawUrl) {
   return /(youtube\.com|youtu\.be)/i.test(rawUrl);
 }
 
-// 1. Ambil Detail Video & Saring 2 Pilihan (Sedang & Paling Rendah)
+// 1. Ambil Detail Video, Direct CDN Link & Saring 2 Pilihan (Sedang & Hemat Kuota)
 app.get('/api/formats', (req, res) => {
   const videoUrl = req.query.url;
   if (!videoUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
@@ -77,19 +77,33 @@ app.get('/api/formats', (req, res) => {
             const sizeBytes = f.filesize || f.filesize_approx || 0;
             const existing = resolutionMap.get(resLabel);
 
-            if (!existing || (f.ext === 'mp4' && existing.ext !== 'mp4') || sizeBytes > existing.sizeBytes) {
+            // Cek apakah format ini punya direct HTTP(S) MP4 URL (bukan manifest m3u8/dash) & sudah ada audio
+            const hasAudio = f.acodec && f.acodec !== 'none';
+            const isDirectMp4 =
+              f.ext === 'mp4' &&
+              hasAudio &&
+              typeof f.url === 'string' &&
+              f.url.startsWith('https://') &&
+              !f.url.includes('.m3u8');
+
+            if (
+              !existing ||
+              (isDirectMp4 && !existing.directUrl) ||
+              (f.ext === 'mp4' && existing.ext !== 'mp4') ||
+              sizeBytes > existing.sizeBytes
+            ) {
               resolutionMap.set(resLabel, {
                 height: f.height,
                 resolution: resLabel,
                 ext: 'mp4',
                 sizeBytes,
-                sizeText: sizeBytes > 0 ? `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB` : 'Auto'
+                sizeText: sizeBytes > 0 ? `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB` : 'Auto',
+                directUrl: isDirectMp4 ? f.url : null
               });
             }
           }
         });
 
-        // Urutkan dari resolusi tertinggi ke terendah
         const allFormats = Array.from(resolutionMap.values()).sort((a, b) => b.height - a.height);
         const selectedFormats = [];
 
@@ -99,7 +113,8 @@ app.get('/api/formats', (req, res) => {
             resolution: 'Kualitas Sedang (720p)',
             ext: 'mp4',
             sizeBytes: 0,
-            sizeText: 'Cocok untuk Status'
+            sizeText: 'Cocok untuk Status',
+            directUrl: null
           });
         } else if (allFormats.length === 1) {
           selectedFormats.push({
@@ -107,12 +122,10 @@ app.get('/api/formats', (req, res) => {
             resolution: `Kualitas Sedang (${allFormats[0].resolution})`
           });
         } else {
-          // Cari resolusi sedang (sekitar 720p/540p/480p), jangan yang terlalu berat
           const mediumCandidate =
             allFormats.find((f) => f.height <= 720 && f.height >= 480) ||
             allFormats[Math.floor(allFormats.length / 2)];
 
-          // Ambil resolusi paling rendah (paling hemat kuota)
           const lowestCandidate = allFormats[allFormats.length - 1];
 
           selectedFormats.push({
@@ -143,7 +156,7 @@ app.get('/api/formats', (req, res) => {
   );
 });
 
-// 2. Eksekusi Download Cepat
+// 2. Fallback Proxy Download via Server (jika direct CDN diblokir browser)
 app.get('/api/download', (req, res) => {
   const videoUrl = req.query.url;
   const height = req.query.height;
