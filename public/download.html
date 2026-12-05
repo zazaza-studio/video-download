@@ -29,8 +29,8 @@
       border: 2px solid rgba(255, 255, 255, 0.35);
       border-top: 2px solid #ffffff;
       border-radius: 50%;
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       animation: spin 0.75s linear infinite;
       display: inline-block;
     }
@@ -41,18 +41,18 @@
 
   <!-- Navbar Atas Full Width -->
   <header class="w-full border-b border-gray-200/70 dark:border-white/[0.08] bg-white/85 dark:bg-[#0B0D11]/85 backdrop-blur-md sticky top-0 z-20">
-    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 group" title="ZK Downloader Beranda">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shrink-0">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 sm:gap-3 group" title="ZK Downloader Beranda">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-xs sm:text-sm tracking-tight shadow-sm shrink-0">
           ZK
         </div>
         <div class="flex flex-col">
-          <span class="font-bold text-base sm:text-lg tracking-tight leading-none">ZK Downloader</span>
-          <span class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Download Video Gratis Tanpa Batas</span>
+          <span class="font-bold text-sm sm:text-lg tracking-tight leading-none">ZK Downloader</span>
+          <span class="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Download Video Gratis Tanpa Batas</span>
         </div>
       </a>
 
-      <button onclick="toggleTheme()" aria-label="Ganti Tema Gelap atau Terang" class="p-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition cursor-pointer" title="Ganti Tema">
+      <button onclick="toggleTheme()" aria-label="Ganti Tema Gelap atau Terang" class="p-2 sm:p-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition cursor-pointer" title="Ganti Tema">
         <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         <svg class="w-4 h-4 block dark:hidden text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
       </button>
@@ -60,76 +60,76 @@
   </header>
 
   <!-- Konten Utama -->
-  <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-12 flex-1">
+  <main class="w-full max-w-[1440px] mx-auto px-3.5 sm:px-8 lg:px-12 py-6 sm:py-12 flex-1">
 
     <div class="max-w-3xl mx-auto">
 
       <!-- State Loading -->
-      <div id="loadingState" class="py-14 flex flex-col items-center justify-center text-center bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-8">
-        <div class="loader mb-4"></div>
-        <h1 class="font-bold text-base sm:text-lg mb-1">Menyiapkan Video &amp; Pilihan Unduhan...</h1>
-        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 max-w-md">
+      <div id="loadingState" class="py-12 sm:py-14 flex flex-col items-center justify-center text-center bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-8">
+        <div class="loader mb-3.5"></div>
+        <h1 class="font-bold text-sm sm:text-lg mb-1">Menyiapkan Video &amp; Pilihan Unduhan...</h1>
+        <p class="text-[11px] sm:text-sm text-gray-500 dark:text-gray-400 max-w-md">
           Server ZK Downloader sedang memproses tautan. Mohon tunggu sebentar.
         </p>
       </div>
 
       <!-- State Error -->
-      <div id="errorState" class="hidden bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-2xl p-8 text-center">
-        <h1 class="font-bold text-red-700 dark:text-red-300 text-lg mb-2">Gagal Memuat Informasi Video</h1>
-        <p id="errorMessage" class="text-xs sm:text-sm text-red-600 dark:text-red-400 mb-6 max-w-md mx-auto"></p>
-        <a href="/" class="inline-block bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-xl transition">
+      <div id="errorState" class="hidden bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-2xl p-6 sm:p-8 text-center">
+        <h1 class="font-bold text-red-700 dark:text-red-300 text-base sm:text-lg mb-2">Gagal Memuat Informasi Video</h1>
+        <p id="errorMessage" class="text-xs sm:text-sm text-red-600 dark:text-red-400 mb-5 max-w-md mx-auto"></p>
+        <a href="/" class="inline-block bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl transition">
           + Unduh Link Lain
         </a>
       </div>
 
       <!-- Hasil Video & Pilihan Resolusi -->
-      <div id="resultContent" class="hidden space-y-5">
+      <div id="resultContent" class="hidden space-y-4 sm:space-y-5">
         
-        <!-- Kartu Info Video -->
-        <section class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200 dark:border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
-          <div class="relative w-full sm:w-48 h-40 sm:h-28 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-900 shrink-0 border border-gray-200/50 dark:border-white/5">
+        <!-- Kartu Info Video (Center di HP, Kiri-Kanan di Desktop) -->
+        <section class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200 dark:border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row gap-3.5 sm:gap-5 items-center sm:items-start text-center sm:text-left">
+          <div class="relative w-44 sm:w-48 h-44 sm:h-28 mx-auto sm:mx-0 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-900 shrink-0 border border-gray-200/50 dark:border-white/5 shadow-xs">
             <img id="thumbImg" src="" alt="Pratinjau Thumbnail Video" class="w-full h-full object-cover" />
             <span id="durationBadge" class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-medium px-2 py-0.5 rounded-md">
               00:00
             </span>
           </div>
-          <div class="flex-1 min-w-0">
-            <span id="platformBadge" class="inline-block text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/15 px-2.5 py-0.5 rounded mb-1.5">
+          <div class="flex-1 min-w-0 w-full flex flex-col items-center sm:items-start">
+            <span id="platformBadge" class="inline-block text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/15 px-2.5 py-0.5 rounded mb-1.5">
               VIDEO
             </span>
-            <h1 id="videoTitle" class="font-bold text-sm sm:text-lg leading-snug mb-1.5 line-clamp-2"></h1>
-            <p id="videoAuthor" class="text-xs text-gray-500 dark:text-gray-400"></p>
+            <h1 id="videoTitle" class="font-bold text-xs sm:text-lg leading-snug mb-1 line-clamp-2"></h1>
+            <p id="videoAuthor" class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400"></p>
           </div>
         </section>
 
         <!-- Daftar Pilihan Unduhan -->
         <section class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
-          <div class="px-5 py-3.5 border-b border-gray-100 dark:border-white/[0.07] flex items-center justify-between">
-            <h2 class="font-bold text-sm sm:text-base">Pilih Kualitas &amp; Format Unduhan</h2>
-            <span class="text-xs text-gray-400">Gratis &bull; Tanpa Batas</span>
+          <div class="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-gray-100 dark:border-white/[0.07] flex items-center justify-between">
+            <h2 class="font-bold text-xs sm:text-base">Pilih Kualitas &amp; Format Unduhan</h2>
+            <span class="text-[10px] sm:text-xs text-gray-400">Gratis &bull; Tanpa Batas</span>
           </div>
 
           <div id="resolutionList" class="divide-y divide-gray-100 dark:divide-white/[0.06]"></div>
         </section>
 
-        <!-- Baris Rata Kiri - Tengah - Kanan Sejajar Kotak Atasnya -->
-        <div class="pt-1 w-full flex flex-col sm:flex-row items-center justify-between gap-3">
-          <!-- Rata Kiri: Penghitung Asli -->
-          <div class="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#131720] border border-gray-200 dark:border-white/10 text-xs text-gray-600 dark:text-gray-300">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span><strong id="liveDownloadCount" class="font-bold text-gray-900 dark:text-white">0</strong> Video Diunduh</span>
+        <!-- Baris 3 Kolom Sejajar 1 Baris di HP & Desktop -->
+        <div class="pt-0.5 w-full grid grid-cols-3 items-stretch gap-1.5 sm:gap-3">
+          <!-- Kiri: Penghitung Asli -->
+          <div class="w-full inline-flex items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white dark:bg-[#131720] border border-gray-200 dark:border-white/10 text-[10px] sm:text-xs text-gray-600 dark:text-gray-300 whitespace-nowrap overflow-hidden">
+            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <span class="truncate"><strong id="liveDownloadCount" class="font-bold text-gray-900 dark:text-white">0</strong> X Diunduh</span>
           </div>
 
           <!-- Tengah: Tombol Unduh Link Lain -->
-          <a href="/" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm px-7 py-3 rounded-xl transition inline-flex items-center justify-center gap-2 shadow-md shadow-blue-600/20">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            <span>Unduh Link Lain</span>
+          <a href="/" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-[10px] sm:text-sm px-1.5 sm:px-6 py-2 sm:py-3 rounded-xl transition inline-flex items-center justify-center gap-1 sm:gap-2 shadow-md shadow-blue-600/20 whitespace-nowrap overflow-hidden">
+            <svg class="w-3 h-3 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span class="truncate">Unduh Link Lain</span>
           </a>
 
-          <!-- Rata Kanan: Status Jalur -->
-          <div class="w-full sm:w-auto inline-flex items-center justify-center sm:justify-end gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-[#131720] border border-gray-200 dark:border-white/10 text-xs text-gray-600 dark:text-gray-300">
-            <svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            <span>Jalur <strong class="font-semibold text-blue-600 dark:text-blue-400">Direct Cepat</strong></span>
+          <!-- Kanan: Status Jalur -->
+          <div class="w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white dark:bg-[#131720] border border-gray-200 dark:border-white/10 text-[10px] sm:text-xs text-gray-600 dark:text-gray-300 whitespace-nowrap overflow-hidden">
+            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span class="truncate font-semibold text-blue-600 dark:text-blue-400">Gratis . Cepat</span>
           </div>
         </div>
 
@@ -137,35 +137,35 @@
     </div>
 
     <!-- KONTEN SEO FULL LEBAR LAYAR -->
-    <div class="w-full mt-12 space-y-10">
+    <div class="w-full mt-10 sm:mt-12 space-y-8 sm:space-y-10">
 
       <!-- Artikel Panduan Pemilihan Resolusi -->
-      <article class="w-full bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-10 leading-relaxed">
-        <h2 class="text-xl sm:text-2xl font-bold mb-4">Panduan Lengkap Memilih Kualitas Video MP4 &amp; Audio di ZK Downloader</h2>
-        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">
+      <article class="w-full bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-10 leading-relaxed">
+        <h2 class="text-base sm:text-2xl font-bold mb-3 sm:mb-4">Panduan Lengkap Memilih Kualitas Video MP4 &amp; Audio di ZK Downloader</h2>
+        <p class="text-xs sm:text-base text-gray-600 dark:text-gray-300 mb-3.5 sm:mb-4">
           Setiap tautan video yang Anda tempelkan ke <strong>ZK Downloader</strong> akan dianalisis secara otomatis untuk menampilkan opsi kualitas gambar dan suara yang paling pas untuk kebutuhan berbagi di media sosial maupun status harian. Memilih kualitas yang tepat membantu Anda menghemat kuota internet sekaligus menjaga ruang penyimpanan perangkat tetap lega.
         </p>
-        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-6">
+        <p class="text-xs sm:text-base text-gray-600 dark:text-gray-300 mb-5 sm:mb-6">
           Seluruh pilihan unduhan video di atas sudah dilengkapi dengan jalur audio dalam kontainer <strong>MP4</strong> agar dapat langsung diputar di berbagai pemutar media HP Android, iPhone, Windows, maupun macOS tanpa perlu konversi tambahan.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs sm:text-sm">
-          <div class="p-5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
-            <h3 class="font-bold text-gray-900 dark:text-white text-base mb-1.5">Kualitas Sedang (MP4)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 text-[11px] sm:text-sm">
+          <div class="p-4 sm:p-5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
+            <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base mb-1 sm:mb-1.5">Kualitas Sedang (MP4)</h3>
             <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
               Keseimbangan terbaik antara kejernihan visual dan ukuran file yang ringkas untuk diunggah ke status atau ditonton tajam di layar smartphone sehari-hari.
             </p>
           </div>
 
-          <div class="p-5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
-            <h3 class="font-bold text-gray-900 dark:text-white text-base mb-1.5">Hemat Kuota (MP4)</h3>
+          <div class="p-4 sm:p-5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
+            <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base mb-1 sm:mb-1.5">Hemat Kuota (MP4)</h3>
             <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
               Ukuran file paling ringan dan super cepat selesai diunduh, sangat pas ketika koneksi internet sedang lambat atau memori internal HP hampir penuh.
             </p>
           </div>
 
-          <div class="p-5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
-            <h3 class="font-bold text-gray-900 dark:text-white text-base mb-1.5">Audio Only (Suara Saja)</h3>
+          <div class="p-4 sm:p-5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
+            <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base mb-1 sm:mb-1.5">Audio Only (Suara Saja)</h3>
             <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
               Mengekstrak trek audio jernih tanpa gambar video, praktis untuk menyimpan podcast, rekaman materi, ceramah, maupun musik latar secara offline.
             </p>
@@ -175,38 +175,38 @@
 
       <!-- FAQ Seputar Proses Unduhan -->
       <section class="w-full">
-        <div class="text-center mb-8">
-          <h2 class="text-xl sm:text-2xl font-bold mb-2">Pertanyaan Seputar Proses Unduhan</h2>
-          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Informasi penting saat memilih format dan mengunduh file di ZK Downloader.</p>
+        <div class="text-center mb-6 sm:mb-8">
+          <h2 class="text-base sm:text-2xl font-bold mb-1.5 sm:mb-2">Pertanyaan Seputar Proses Unduhan</h2>
+          <p class="text-[11px] sm:text-sm text-gray-500 dark:text-gray-400">Informasi penting saat memilih format dan mengunduh file di ZK Downloader.</p>
         </div>
 
-        <div class="space-y-3">
-          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
-            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
-              <span>Mengapa tombol berubah berputar dengan tulisan &ldquo;Download...&rdquo; saat diklik?</span>
+        <div class="space-y-2.5 sm:space-y-3">
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-4 sm:p-6">
+            <summary class="font-semibold text-xs sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Bagaimana proses pengunduhan file berlangsung saat tombol diklik?</span>
               <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
             </summary>
-            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Indikator tersebut menandakan ZK Downloader sedang menarik aliran video dari server sumber. Mohon tunggu beberapa detik tanpa menutup halaman hingga file otomatis masuk ke folder unduhan Anda.
+            <p class="mt-2.5 sm:mt-3 text-[11px] sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Saat tombol unduh diklik, ZK Downloader langsung mengirimkan aliran video atau audio secara streaming ke pengelola unduhan bawaan browser Anda sehingga progres unduhan langsung terlihat dan selesai lebih cepat.
             </p>
           </details>
 
-          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
-            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-4 sm:p-6">
+            <summary class="font-semibold text-xs sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
               <span>Apakah setiap file yang diunduh memiliki nama yang berbeda?</span>
               <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
             </summary>
-            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p class="mt-2.5 sm:mt-3 text-[11px] sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
               Ya, ZK Downloader otomatis memberi nama file unik berdasarkan potongan judul video dan kode angka acak agar berkas di galeri maupun folder unduhan Anda tidak saling tertimpa.
             </p>
           </details>
 
-          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-6">
-            <summary class="font-semibold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-4 sm:p-6">
+            <summary class="font-semibold text-xs sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
               <span>Apakah file hasil unduhan aman diputar di semua perangkat?</span>
               <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
             </summary>
-            <p class="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p class="mt-2.5 sm:mt-3 text-[11px] sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
               Ya, semua file video dikemas dalam format standar industri <strong>MP4</strong> dan audio dalam format kompatibel tinggi sehingga dapat langsung diputar di galeri ponsel Android, iPhone, maupun pemutar media komputer tanpa aplikasi tambahan.
             </p>
           </details>
@@ -218,10 +218,10 @@
   </main>
 
   <!-- Footer Full Width -->
-  <footer class="mt-14 border-t border-gray-200/70 dark:border-white/[0.08] bg-white dark:bg-[#0B0D11]">
-    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-400 text-center sm:text-left">
-      <div class="flex items-center justify-center sm:justify-start gap-2.5">
-        <div class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-[11px] shrink-0">ZK</div>
+  <footer class="mt-10 sm:mt-14 border-t border-gray-200/70 dark:border-white/[0.08] bg-white dark:bg-[#0B0D11]">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-2">
+        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-[10px] sm:text-[11px] shrink-0">ZK</div>
         <span>&copy; 2026 ZK Downloader &mdash; Dibuat oleh Zazaza Studio.</span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
@@ -253,7 +253,6 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    // Ambil 2 kata terakhir dari judul + 4 angka acak
     function makeUniqueFilename(title, height) {
       const words = (title || '')
         .replace(/[^a-zA-Z0-9\s]/g, ' ')
@@ -317,24 +316,24 @@
 
         currentFormats.forEach((item, index) => {
           const row = document.createElement('div');
-          row.className = 'px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-gray-50/70 dark:hover:bg-white/[0.02] transition';
+          row.className = 'px-3.5 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-4 hover:bg-gray-50/70 dark:hover:bg-white/[0.02] transition';
           row.innerHTML = `
-            <div class="flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xs shrink-0">
+            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0">
                 MP4
               </div>
-              <div>
-                <div class="font-semibold text-sm sm:text-base flex items-center">
+              <div class="min-w-0">
+                <div class="font-semibold text-xs sm:text-base flex items-center truncate">
                   ${item.resolution}
                 </div>
-                <div class="text-xs text-gray-400">Video + Audio &bull; ${item.sizeText}</div>
+                <div class="text-[10px] sm:text-xs text-gray-400 truncate">Video + Audio &bull; ${item.sizeText}</div>
               </div>
             </div>
             <button
               onclick="triggerDownload(this, '${item.height}', ${index})"
-              class="bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shrink-0 shadow-xs min-w-[125px]"
+              class="bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white text-[11px] sm:text-sm font-semibold px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 shadow-xs min-w-[96px] sm:min-w-[125px]"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               <span>Download</span>
             </button>
           `;
@@ -342,22 +341,22 @@
         });
 
         const audioRow = document.createElement('div');
-        audioRow.className = 'px-5 py-3.5 flex items-center justify-between gap-4 bg-gray-50/40 dark:bg-white/[0.015] hover:bg-gray-50 dark:hover:bg-white/[0.03] transition';
+        audioRow.className = 'px-3.5 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-4 bg-gray-50/40 dark:bg-white/[0.015] hover:bg-gray-50 dark:hover:bg-white/[0.03] transition';
         audioRow.innerHTML = `
-          <div class="flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0">
+          <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0">
               MP3
             </div>
-            <div>
-              <div class="font-semibold text-sm sm:text-base">Audio Only (128–320 kbps)</div>
-              <div class="text-xs text-gray-400">Ekstrak suara jernih tanpa video</div>
+            <div class="min-w-0">
+              <div class="font-semibold text-xs sm:text-base truncate">Audio Only (128–320 kbps)</div>
+              <div class="text-[10px] sm:text-xs text-gray-400 truncate">Ekstrak suara jernih tanpa video</div>
             </div>
           </div>
           <button
             onclick="triggerDownload(this, 'mp3', -1)"
-            class="bg-gray-900 hover:bg-gray-800 dark:bg-white/10 dark:hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shrink-0 min-w-[140px]"
+            class="bg-gray-900 hover:bg-gray-800 dark:bg-white/10 dark:hover:bg-white/20 text-white text-[11px] sm:text-sm font-semibold px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 min-w-[106px] sm:min-w-[140px]"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span>Download MP3</span>
           </button>
         `;
@@ -376,64 +375,25 @@
       document.getElementById('errorState').classList.remove('hidden');
     }
 
-    function saveBlobFile(blob, filename) {
-      const urlObj = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = urlObj;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.URL.revokeObjectURL(urlObj);
-    }
-
-    async function triggerDownload(btn, height, formatIndex) {
+    // Unduhan langsung via streaming browser native (tanpa fetch().blob() agar cepat & tidak menahan RAM)
+    function triggerDownload(btn, height, formatIndex) {
       if (btn.disabled) return;
       const originalHTML = btn.innerHTML;
       const filename = makeUniqueFilename(currentVideoTitle, height);
 
       btn.disabled = true;
       btn.classList.add('opacity-80', 'cursor-wait');
-      btn.innerHTML = `<span class="btn-loader"></span><span>Download...</span>`;
+      btn.innerHTML = `<span class="btn-loader"></span><span>Memulai...</span>`;
 
-      try {
-        const formatObj = formatIndex >= 0 ? currentFormats[formatIndex] : null;
-        if (formatObj && formatObj.directUrl) {
-          try {
-            const directRes = await fetch(formatObj.directUrl);
-            if (directRes.ok) {
-              const blob = await directRes.blob();
-              if (blob.size > 0) {
-                saveBlobFile(blob, filename);
-                fetch('/api/track-download', { method: 'POST' })
-                  .then((r) => r.json())
-                  .then((d) => incrementLiveCount(d.totalDownloads))
-                  .catch(() => incrementLiveCount());
-                return;
-              }
-            }
-          } catch (_) {
-            // Fallback ke proxy server jika kena CORS
-          }
-        }
+      const downloadUrl = `/api/download?url=${encodeURIComponent(videoUrl)}&height=${encodeURIComponent(height)}&filename=${encodeURIComponent(filename)}`;
+      window.location.assign(downloadUrl);
 
-        const downloadUrl = `/api/download?url=${encodeURIComponent(videoUrl)}&height=${encodeURIComponent(height)}`;
-        const res = await fetch(downloadUrl);
-
-        if (!res.ok) {
-          throw new Error('Gagal mengunduh file.');
-        }
-
-        const blob = await res.blob();
-        saveBlobFile(blob, filename);
+      setTimeout(() => {
         incrementLiveCount();
-      } catch (err) {
-        alert(err.message);
-      } finally {
         btn.disabled = false;
         btn.classList.remove('opacity-80', 'cursor-wait');
         btn.innerHTML = originalHTML;
-      }
+      }, 2200);
     }
 
     loadFormats();
