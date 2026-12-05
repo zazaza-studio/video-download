@@ -160,8 +160,134 @@ function pipeRemoteMedia(mediaUrl, reqHeaders, res, filename, contentType, onFal
 // Cache 15 menit menyimpan hasil analisis & direct URL untuk semua platform
 const formatCache = new Map();
 
+function isSnackVideoUrl(rawUrl) {
+  return /(snackvideo\.com|sck\.io)/i.test(rawUrl);
+}
+
+// Ambil teks halaman HTML sambil mengikuti redirect s.snackvideo.com -> www.snackvideo.com
+function fetchHtmlWithRedirects(targetUrl, redirectCount = 0) {
+  return new Promise((resolve, reject) => {
+    if (redirectCount > 6) return reject(new Error('Terlalu banyak redirect Snack Video.'));
+
+    let parsed;
+    try {
+      parsed = new URL(targetUrl);
+    } catch {
+      return reject(new Error('URL Snack Video tidak valid.'));
+    }
+
+    const client = parsed.protocol === 'https:' ? https : http;
+    const req = client.get(
+      targetUrl,
+      {
+        timeout: 12000,
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36',
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7',
+          'Referer': 'https://www.snackvideo.com/'
+        }
+      },
+      (res) => {
+        if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
+          res.resume();
+          const nextUrl = new URL(res.headers.location, targetUrl).toString();
+          return resolve(fetchHtmlWithRedirects(nextUrl, redirectCount + 1));
+        }
+
+        let body = '';
+        res.setEncoding('utf8');
+        res.on('data', (chunk) => {
+          body += chunk;
+          if (body.length > 2 * 1024 * 1024) req.destroy();
+        });
+        res.on('end', () => resolve({ html: body, finalUrl: targetUrl }));
+      }
+    );
+
+    req.on('timeout', () => {
+      req.destroy();
+      reject(new Error('Timeout mengambil halaman Snack Video.'));
+    });
+    req.on('error', reject);
+  });
+}
+
+// Ekstraktor khusus Snack Video (mendukung s.snackvideo.com & tanpa watermark)
+async function extractSnackVideo(videoUrl) {
+  const { html } = await fetchHtmlWithRedirects(videoUrl);
+
+  let mp4Url = '';
+  let title = '';
+  let thumbnail = '';
+  let uploader = 'Kreator Snack Video';
+  let duration = 0;
+
+  // 1. Cek JSON-LD VideoObject
+  const ldMatches = html.match(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi) || [];
+  for (const tag of ldMatches) {
+    try {
+      const rawJson = tag.replace(/<script[^>]*>|<\/script>/gi, '').trim();
+      const parsed = JSON.parse(rawJson);
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      for (const item of items) {
+        if (item['@type'] === 'VideoObject' && item.contentUrl) {
+          mp4Url = item.contentUrl;
+          title = item.name || item.description || title;
+          thumbnail = Array.isArray(item.thumbnailUrl) ? item.thumbnailUrl[0] : (item.thumbnailUrl || thumbnail);
+          if (item.author && item.author.name) uploader = item.author.name;
+        }
+      }
+    } catch (_) {}
+  }
+
+  // 2. Cek meta og:video / video_url / contentUrl di script halaman
+  if (!mp4Url) {
+    const ogVideo =
+      html.match(/<meta[^>]+property=["']og:video(?::url|:secure_url)?["'][^>]+content=["']([^"']+)["']/i) ||
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:video(?::url|:secure_url)?["']/i);
+    if (ogVideo && ogVideo[1]) {
+      mp4Url = ogVideo[1].replace(/&amp;/g, '&');
+    }
+  }
+
+  if (!mp4Url) {
+    const jsonVideoMatch = html.match(/"(?:contentUrl|videoUrl|playUrl|srcNoMark)"\s*:\s*"(https?:[^"]+\.mp4[^"]*)"/i);
+    if (jsonVideoMatch && jsonVideoMatch[1]) {
+      mp4Url = jsonVideoMatch[1].replace(/\\u002F/g, '/').replace(/\\/g, '');
+    }
+  }
+
+  if (!mp4Url) {
+    throw new Error('URL MP4 Snack Video tidak ditemukan.');
+  }
+
+  // Ambil judul & thumbnail cadangan dari meta tag
+  if (!title) {
+    const ogTitle =
+      html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) ||
+      html.match(/<title>([^<]+)<\/title>/i);
+    title = ogTitle ? ogTitle[1].replace(/\s*-\s*SnackVideo.*$/i, '').trim() : 'Video Snack Video';
+  }
+
+  if (!thumbnail) {
+    const ogImg = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i);
+    if (ogImg && ogImg[1]) thumbnail = ogImg[1].replace(/&amp;/g, '&');
+  }
+
+  return {
+    title: title || 'Video Snack Video',
+    thumbnail,
+    duration,
+    uploader,
+    platform: 'Snack Video',
+    mp4Url
+  };
+}
+
 // 1. Ambil Detail Video & Direct CDN Link (TikTok, IG, FB, X, Snack Video)
-app.get('/api/formats', (req, res) => {
+app.get('/api/formats', async (req, res) => {
   const videoUrl = (req.query.url || '').trim();
   if (!videoUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
 
@@ -174,6 +300,63 @@ app.get('/api/formats', (req, res) => {
   const cached = formatCache.get(videoUrl);
   if (cached && Date.now() - cached.time < 900000) {
     return res.json({ ...cached.publicData, totalDownloads: stats.totalDownloads });
+  }
+
+  // Jalur khusus Snack Video (s.snackvideo.com & snackvideo.com) agar cepat tanpa bergantung yt-dlp
+  if (isSnackVideoUrl(videoUrl)) {
+    try {
+      const sv = await extractSnackVideo(videoUrl);
+      const selectedFormats = [
+        {
+          height: 720,
+          resolution: 'Kualitas Sedang',
+          ext: 'mp4',
+          sizeBytes: 0,
+          sizeText: 'Tanpa Watermark'
+        }
+      ];
+
+      stats.totalChecks += 1;
+      logActivity('Cek Link', 'Snack Video', sv.title);
+
+      const publicData = {
+        title: sv.title,
+        thumbnail: sv.thumbnail,
+        duration: sv.duration,
+        uploader: sv.uploader,
+        platform: 'Snack Video',
+        formats: selectedFormats
+      };
+
+      const streamHeaders = {
+        'Referer': 'https://www.snackvideo.com/',
+        'User-Agent':
+          'Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36'
+      };
+
+      formatCache.set(videoUrl, {
+        time: Date.now(),
+        publicData,
+        directStreamMap: {
+          720: {
+            url: sv.mp4Url,
+            headers: streamHeaders,
+            isNoWatermark: true,
+            sizeBytes: 0
+          }
+        },
+        bestAudioStream: {
+          url: sv.mp4Url,
+          headers: streamHeaders,
+          abr: 128
+        }
+      });
+
+      return res.json({ ...publicData, totalDownloads: stats.totalDownloads });
+    } catch (svErr) {
+      console.warn('Ekstraktor langsung Snack Video gagal, lanjut fallback yt-dlp:', svErr.message);
+      // Lanjut ke yt-dlp di bawah jika diperlukan
+    }
   }
 
   execFile(
