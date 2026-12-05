@@ -3,6 +3,8 @@ const { execFile } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const http = require('http');
+const https = require('https');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,7 +37,7 @@ app.get('/ping', (req, res) => {
   res.status(200).send('OK');
 });
 
-// Endpoint statistik (dipakai tampilan live badge + bisa dibuka di /api/stats)
+// Endpoint statistik
 app.get('/api/stats', (req, res) => {
   res.json({
     totalChecks: stats.totalChecks,
@@ -45,7 +47,7 @@ app.get('/api/stats', (req, res) => {
   });
 });
 
-// Tambah hitungan download saat direct CDN berhasil diunduh browser
+// Tambah hitungan download
 app.post('/api/track-download', (req, res) => {
   stats.totalDownloads += 1;
   res.json({ totalDownloads: stats.totalDownloads });
@@ -80,24 +82,98 @@ function isYoutubeUrl(rawUrl) {
   return /(youtube\.com|youtu\.be)/i.test(rawUrl);
 }
 
-// Cache singkat 3 menit agar pre-fetch dari index.html langsung instan saat pindah ke download.html
+// Bersihkan nama file agar aman di semua OS & browser
+function sanitizeFilename(rawName, fallbackExt) {
+  const clean = (rawName || '')
+    .replace(/[^a-zA-Z0-9._-]/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 80);
+
+  if (!clean) {
+    return `ZK-Downloader-${Math.floor(1000 + Math.random() * 9000)}.${fallbackExt}`;
+  }
+  if (!clean.toLowerCase().endsWith(`.${fallbackExt}`)) {
+    return `${clean}.${fallbackExt}`;
+  }
+  return clean;
+}
+
+// Stream langsung dari CDN sumber (TikTok, IG, FB, X, Snack Video) ke browser user tanpa menumpuk file di server
+function pipeRemoteMedia(mediaUrl, reqHeaders, res, filename, contentType, onFallback, redirectCount = 0) {
+  if (redirectCount > 5) {
+    return onFallback();
+  }
+
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(mediaUrl);
+  } catch {
+    return onFallback();
+  }
+
+  const client = parsedUrl.protocol === 'https:' ? https : http;
+  const headers = {
+    'User-Agent': (reqHeaders && reqHeaders['user-agent']) || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+    'Accept': '*/*',
+    'Referer': `${parsedUrl.protocol}//${parsedUrl.host}/`
+  };
+
+  if (reqHeaders) {
+    Object.entries(reqHeaders).forEach(([k, v]) => {
+      if (k.toLowerCase() !== 'host' && v) headers[k] = v;
+    });
+  }
+
+  const upstreamReq = client.get(mediaUrl, { headers, timeout: 15000 }, (upstreamRes) => {
+    // Ikuti redirect 301/302/307/308 dari CDN
+    if ([301, 302, 303, 307, 308].includes(upstreamRes.statusCode) && upstreamRes.headers.location) {
+      upstreamRes.resume();
+      const nextUrl = new URL(upstreamRes.headers.location, mediaUrl).toString();
+      return pipeRemoteMedia(nextUrl, reqHeaders, res, filename, contentType, onFallback, redirectCount + 1);
+    }
+
+    if (upstreamRes.statusCode !== 200 && upstreamRes.statusCode !== 206) {
+      upstreamRes.resume();
+      return onFallback();
+    }
+
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.setHeader('Content-Type', upstreamRes.headers['content-type'] || contentType);
+    if (upstreamRes.headers['content-length']) {
+      res.setHeader('Content-Length', upstreamRes.headers['content-length']);
+    }
+
+    upstreamRes.pipe(res);
+  });
+
+  upstreamReq.on('timeout', () => {
+    upstreamReq.destroy();
+    if (!res.headersSent) onFallback();
+  });
+
+  upstreamReq.on('error', () => {
+    if (!res.headersSent) onFallback();
+  });
+}
+
+// Cache 15 menit menyimpan hasil analisis & direct URL untuk semua platform
 const formatCache = new Map();
 
-// 1. Ambil Detail Video & Direct CDN Link (Super Cepat)
+// 1. Ambil Detail Video & Direct CDN Link (TikTok, IG, FB, X, Snack Video)
 app.get('/api/formats', (req, res) => {
   const videoUrl = (req.query.url || '').trim();
   if (!videoUrl) return res.status(400).json({ error: 'URL video wajib diisi.' });
 
   if (isYoutubeUrl(videoUrl)) {
     return res.status(400).json({
-      error: 'Platform ini tidak didukung. Silakan gunakan tautan dari TikTok, Instagram, Facebook, atau X (Twitter).'
+      error: 'Platform ini tidak didukung. Silakan gunakan tautan dari TikTok, Instagram, Facebook, X, atau Snack Video.'
     });
   }
 
-  // Jika sudah di-prefetch beberapa detik sebelumnya, langsung kirim dari memori (0 ms!)
   const cached = formatCache.get(videoUrl);
-  if (cached && Date.now() - cached.time < 180000) {
-    return res.json({ ...cached.data, totalDownloads: stats.totalDownloads });
+  if (cached && Date.now() - cached.time < 900000) {
+    return res.json({ ...cached.publicData, totalDownloads: stats.totalDownloads });
   }
 
   execFile(
@@ -107,7 +183,8 @@ app.get('/api/formats', (req, res) => {
       '--no-playlist',
       '--no-warnings',
       '--no-check-certificates',
-      '--socket-timeout', '10',
+      '--geo-bypass',
+      '--socket-timeout', '12',
       '--force-ipv4',
       videoUrl
     ],
@@ -116,7 +193,7 @@ app.get('/api/formats', (req, res) => {
       if (err) {
         console.error('yt-dlp error:', stderr || err.message);
         return res.status(500).json({
-          error: 'Gagal mengambil data video. Pastikan tautan berasal dari TikTok, Instagram, Facebook, atau X dan bersifat publik.'
+          error: 'Gagal mengambil data video. Pastikan tautan dari TikTok, Instagram, Facebook, X, atau Snack Video bersifat publik.'
         });
       }
 
@@ -124,38 +201,100 @@ app.get('/api/formats', (req, res) => {
         const info = JSON.parse(stdout);
         const rawFormats = info.formats || [];
         const resolutionMap = new Map();
+        const directStreamMap = {};
+        let bestAudioStream = null;
 
         rawFormats.forEach((f) => {
+          const isValidHttp =
+            typeof f.url === 'string' &&
+            (f.url.startsWith('https://') || f.url.startsWith('http://')) &&
+            !f.url.includes('.m3u8') &&
+            !f.url.includes('.mpd');
+
+          // Simpan jalur audio langsung terbaik untuk download MP3/M4A instan
+          if ((!f.vcodec || f.vcodec === 'none') && f.acodec && f.acodec !== 'none' && isValidHttp) {
+            const abr = f.abr || f.tbr || 0;
+            if (!bestAudioStream || abr > bestAudioStream.abr) {
+              bestAudioStream = {
+                url: f.url,
+                headers: f.http_headers || info.http_headers || {},
+                abr
+              };
+            }
+          }
+
+          // Proses format video
           if (f.vcodec && f.vcodec !== 'none' && f.height) {
             const resLabel = `${f.height}p`;
             const sizeBytes = f.filesize || f.filesize_approx || 0;
             const existing = resolutionMap.get(resLabel);
 
             const hasAudio = f.acodec && f.acodec !== 'none';
-            const isDirectMp4 =
-              f.ext === 'mp4' &&
-              hasAudio &&
-              typeof f.url === 'string' &&
-              f.url.startsWith('https://') &&
-              !f.url.includes('.m3u8');
+            const isDirectMp4 = f.ext === 'mp4' && hasAudio && isValidHttp;
 
-            if (
+            // Prioritaskan versi Tanpa Watermark untuk TikTok & Snack Video
+            const formatTag = `${f.format_id || ''} ${f.format_note || ''} ${f.format || ''}`.toLowerCase();
+            const isNoWatermark = !formatTag.includes('watermark') && !/\bwm\b/.test(formatTag);
+
+            if (isDirectMp4) {
+              const currentSaved = directStreamMap[f.height];
+              if (!currentSaved || (isNoWatermark && !currentSaved.isNoWatermark) || sizeBytes > currentSaved.sizeBytes) {
+                directStreamMap[f.height] = {
+                  url: f.url,
+                  headers: f.http_headers || info.http_headers || {},
+                  isNoWatermark,
+                  sizeBytes
+                };
+              }
+            }
+
+            const shouldReplace =
               !existing ||
-              (isDirectMp4 && !existing.directUrl) ||
-              (f.ext === 'mp4' && existing.ext !== 'mp4') ||
-              sizeBytes > existing.sizeBytes
-            ) {
+              (isDirectMp4 && !existing.hasDirect) ||
+              (isDirectMp4 && existing.hasDirect && isNoWatermark && !existing.isNoWatermark) ||
+              (isDirectMp4 && existing.hasDirect && isNoWatermark === existing.isNoWatermark && sizeBytes > existing.sizeBytes) ||
+              (!existing.hasDirect && f.ext === 'mp4' && sizeBytes > existing.sizeBytes);
+
+            if (shouldReplace) {
               resolutionMap.set(resLabel, {
                 height: f.height,
                 resolution: resLabel,
                 ext: 'mp4',
                 sizeBytes,
                 sizeText: sizeBytes > 0 ? `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB` : 'Auto',
-                directUrl: isDirectMp4 ? f.url : null
+                hasDirect: isDirectMp4,
+                isNoWatermark
               });
             }
           }
         });
+
+        // Cadangan jika info.url langsung tersedia di root JSON (sering terjadi di IG/FB/Snack Video)
+        if (
+          Object.keys(directStreamMap).length === 0 &&
+          typeof info.url === 'string' &&
+          info.url.startsWith('http') &&
+          !info.url.includes('.m3u8')
+        ) {
+          const fallbackHeight = info.height || 720;
+          directStreamMap[fallbackHeight] = {
+            url: info.url,
+            headers: info.http_headers || {},
+            isNoWatermark: true,
+            sizeBytes: info.filesize || info.filesize_approx || 0
+          };
+          if (resolutionMap.size === 0) {
+            resolutionMap.set(`${fallbackHeight}p`, {
+              height: fallbackHeight,
+              resolution: `${fallbackHeight}p`,
+              ext: 'mp4',
+              sizeBytes: info.filesize || info.filesize_approx || 0,
+              sizeText: 'Auto',
+              hasDirect: true,
+              isNoWatermark: true
+            });
+          }
+        }
 
         const allFormats = Array.from(resolutionMap.values()).sort((a, b) => b.height - a.height);
         const selectedFormats = [];
@@ -166,13 +305,15 @@ app.get('/api/formats', (req, res) => {
             resolution: 'Kualitas Sedang',
             ext: 'mp4',
             sizeBytes: 0,
-            sizeText: 'Cocok untuk Status',
-            directUrl: null
+            sizeText: 'Cocok untuk Status'
           });
         } else if (allFormats.length === 1) {
           selectedFormats.push({
-            ...allFormats[0],
-            resolution: 'Kualitas Sedang'
+            height: allFormats[0].height,
+            resolution: 'Kualitas Sedang',
+            ext: 'mp4',
+            sizeBytes: allFormats[0].sizeBytes,
+            sizeText: allFormats[0].sizeText
           });
         } else {
           const mediumCandidate =
@@ -182,33 +323,51 @@ app.get('/api/formats', (req, res) => {
           const lowestCandidate = allFormats[allFormats.length - 1];
 
           selectedFormats.push({
-            ...mediumCandidate,
-            resolution: 'Kualitas Sedang'
+            height: mediumCandidate.height,
+            resolution: 'Kualitas Sedang',
+            ext: 'mp4',
+            sizeBytes: mediumCandidate.sizeBytes,
+            sizeText: mediumCandidate.sizeText
           });
 
           if (lowestCandidate.height !== mediumCandidate.height) {
             selectedFormats.push({
-              ...lowestCandidate,
-              resolution: 'Hemat Kuota'
+              height: lowestCandidate.height,
+              resolution: 'Hemat Kuota',
+              ext: 'mp4',
+              sizeBytes: lowestCandidate.sizeBytes,
+              sizeText: lowestCandidate.sizeText
             });
           }
         }
 
-        stats.totalChecks += 1;
-        logActivity('Cek Link', info.extractor_key, info.title);
+        let platformName = (info.extractor_key || 'Video').replace(/IE$/i, '');
+        if (/snackvideo/i.test(platformName) || /(snackvideo\.com|sck\.io)/i.test(videoUrl)) {
+          platformName = 'Snack Video';
+        } else if (/twitter/i.test(platformName)) {
+          platformName = 'X (Twitter)';
+        }
 
-        const payload = {
+        stats.totalChecks += 1;
+        logActivity('Cek Link', platformName, info.title);
+
+        const publicData = {
           title: info.title || 'Video Tanpa Judul',
           thumbnail: info.thumbnail || '',
           duration: info.duration || 0,
           uploader: info.uploader || info.channel || 'Kreator',
-          platform: info.extractor_key || 'Video',
+          platform: platformName,
           formats: selectedFormats
         };
 
-        formatCache.set(videoUrl, { time: Date.now(), data: payload });
+        formatCache.set(videoUrl, {
+          time: Date.now(),
+          publicData,
+          directStreamMap,
+          bestAudioStream
+        });
 
-        res.json({ ...payload, totalDownloads: stats.totalDownloads });
+        res.json({ ...publicData, totalDownloads: stats.totalDownloads });
       } catch {
         res.status(500).json({ error: 'Gagal memproses daftar resolusi video.' });
       }
@@ -216,10 +375,11 @@ app.get('/api/formats', (req, res) => {
   );
 });
 
-// 2. Fallback Proxy Download via Server
+// 2. Download Super Cepat via Direct Stream Pipe (Fallback ke yt-dlp jika perlu merge)
 app.get('/api/download', (req, res) => {
-  const videoUrl = req.query.url;
+  const videoUrl = (req.query.url || '').trim();
   const height = req.query.height;
+  const requestedFilename = req.query.filename;
 
   if (!videoUrl || isYoutubeUrl(videoUrl)) {
     return res.status(400).send('URL tidak didukung.');
@@ -227,63 +387,105 @@ app.get('/api/download', (req, res) => {
 
   stats.totalDownloads += 1;
 
-  const env = getEnvWithFfmpeg();
   const isAudio = height === 'mp3';
   const numHeight = Number(height);
-  const uniqueId = Math.floor(1000 + Math.random() * 9000);
-
   const ext = isAudio ? 'm4a' : 'mp4';
-  const tempFile = path.join(os.tmpdir(), `zk-downloader-${Date.now()}-${uniqueId}.${ext}`);
-  const safeFilename = isAudio
-    ? `ZK-Audio-${uniqueId}.m4a`
-    : `ZK-Video-${uniqueId}.mp4`;
+  const safeFilename = sanitizeFilename(requestedFilename, ext);
+  const contentType = isAudio ? 'audio/mp4' : 'video/mp4';
 
-  let args = [];
-  if (isAudio) {
-    args = [
-      '-f', 'bestaudio[ext=m4a]/bestaudio',
-      '--no-playlist',
-      '--no-warnings',
-      '--no-check-certificates',
-      '--force-ipv4',
-      '-o', tempFile,
-      videoUrl
-    ];
-  } else if (!isNaN(numHeight)) {
-    args = [
-      '-f', `best[height<=${numHeight}][ext=mp4]/best[height<=${numHeight}]/bestvideo[height<=${numHeight}][ext=mp4]+bestaudio[ext=m4a]/best`,
-      '--merge-output-format', 'mp4',
-      '--no-playlist',
-      '--no-warnings',
-      '--no-check-certificates',
-      '--force-ipv4',
-      '-o', tempFile,
-      videoUrl
-    ];
-  } else {
-    args = [
-      '-f', 'best[ext=mp4]/best',
-      '--no-playlist',
-      '--no-warnings',
-      '--no-check-certificates',
-      '--force-ipv4',
-      '-o', tempFile,
-      videoUrl
-    ];
-  }
+  const runYtDlpFallback = () => {
+    if (res.headersSent) return;
 
-  execFile(YTDLP_CMD, args, { env, maxBuffer: 1024 * 1024 * 50 }, (err, stdout, stderr) => {
-    if (err || !fs.existsSync(tempFile) || fs.statSync(tempFile).size === 0) {
-      console.error('Download gagal:', stderr || err);
-      if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
-      return res.status(500).send('Gagal mengunduh file. Pastikan video bersifat publik.');
+    const env = getEnvWithFfmpeg();
+    const uniqueId = Math.floor(1000 + Math.random() * 9000);
+    const tempFile = path.join(os.tmpdir(), `zk-downloader-${Date.now()}-${uniqueId}.${ext}`);
+
+    let args = [];
+    if (isAudio) {
+      args = [
+        '-f', 'bestaudio[ext=m4a]/bestaudio',
+        '--no-playlist',
+        '--no-warnings',
+        '--no-check-certificates',
+        '--force-ipv4',
+        '-o', tempFile,
+        videoUrl
+      ];
+    } else if (!isNaN(numHeight)) {
+      args = [
+        '-f', `best[height<=${numHeight}][ext=mp4]/best[height<=${numHeight}]/bestvideo[height<=${numHeight}][ext=mp4]+bestaudio[ext=m4a]/best`,
+        '--merge-output-format', 'mp4',
+        '--no-playlist',
+        '--no-warnings',
+        '--no-check-certificates',
+        '--force-ipv4',
+        '-o', tempFile,
+        videoUrl
+      ];
+    } else {
+      args = [
+        '-f', 'best[ext=mp4]/best',
+        '--no-playlist',
+        '--no-warnings',
+        '--no-check-certificates',
+        '--force-ipv4',
+        '-o', tempFile,
+        videoUrl
+      ];
     }
 
-    res.download(tempFile, safeFilename, (sendErr) => {
-      fs.unlink(tempFile, () => {});
-      if (sendErr) console.error('Send error:', sendErr);
+    execFile(YTDLP_CMD, args, { env, maxBuffer: 1024 * 1024 * 50 }, (err, stdout, stderr) => {
+      if (err || !fs.existsSync(tempFile) || fs.statSync(tempFile).size === 0) {
+        console.error('Download gagal:', stderr || err);
+        if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
+        return res.status(500).send('Gagal mengunduh file. Pastikan video bersifat publik.');
+      }
+
+      res.download(tempFile, safeFilename, (sendErr) => {
+        fs.unlink(tempFile, () => {});
+        if (sendErr) console.error('Send error:', sendErr);
+      });
     });
-  });
+  };
+
+  // Cek apakah direct URL video/audio sudah tersimpan di cache hasil /api/formats tadi
+  const cached = formatCache.get(videoUrl);
+  if (cached && Date.now() - cached.time < 900000) {
+    if (isAudio && cached.bestAudioStream && cached.bestAudioStream.url) {
+      return pipeRemoteMedia(
+        cached.bestAudioStream.url,
+        cached.bestAudioStream.headers,
+        res,
+        safeFilename,
+        contentType,
+        runYtDlpFallback
+      );
+    }
+
+    if (!isAudio && cached.directStreamMap) {
+      const availableHeights = Object.keys(cached.directStreamMap).map(Number);
+      let chosenStream = cached.directStreamMap[numHeight];
+
+      if (!chosenStream && availableHeights.length > 0) {
+        const closest = availableHeights.sort((a, b) => Math.abs(a - numHeight) - Math.abs(b - numHeight))[0];
+        chosenStream = cached.directStreamMap[closest];
+      }
+
+      if (chosenStream && chosenStream.url) {
+        return pipeRemoteMedia(
+          chosenStream.url,
+          chosenStream.headers,
+          res,
+          safeFilename,
+          contentType,
+          runYtDlpFallback
+        );
+      }
+    }
+  }
+
+  // Jika belum ada di cache atau format perlu merge audio+video, jalankan yt-dlp
+  runYtDlpFallback();
 });
 
 app.listen(PORT, () => {
