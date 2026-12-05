@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ketentuan Layanan &amp; Hak Cipta (Terms of Service) — ZK Downloader</title>
-  <meta name="description" content="Ketentuan Layanan dan Kebijakan Hak Cipta resmi ZK Downloader. Pelajari aturan penggunaan pribadi, penghormatan hak kekayaan intelektual kreator, serta batas tanggung jawab layanan." />
+  <meta name="description" content="Ketentuan Layanan dan Kebijakan Hak Cipta resmi ZK Downloader. Pelajari aturan penggunaan pribadi, penghormatan hak kekayaan intelektual kreator, kepatuhan DMCA, serta batas tanggung jawab layanan." />
   <meta name="robots" content="index, follow" />
 
-  <!-- Logo ZK di Tab Browser (Favicon) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-weight='800' font-size='28'%3EZK%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,18 +22,18 @@
 
   <!-- Navbar Atas Full Width -->
   <header class="w-full border-b border-gray-200/70 dark:border-white/[0.08] bg-white/85 dark:bg-[#0B0D11]/85 backdrop-blur-md sticky top-0 z-20">
-    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 group" title="ZK Downloader Beranda">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shrink-0">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 sm:gap-3 group" title="ZK Downloader Beranda">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-xs sm:text-sm tracking-tight shadow-sm shrink-0">
           ZK
         </div>
         <div class="flex flex-col">
-          <span class="font-bold text-base sm:text-lg tracking-tight leading-none">ZK Downloader</span>
-          <span class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Download Video Gratis Tanpa Batas</span>
+          <span class="font-bold text-sm sm:text-lg tracking-tight leading-none">ZK Downloader</span>
+          <span class="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Download Video Tanpa Watermark Gratis</span>
         </div>
       </a>
 
-      <button onclick="toggleTheme()" aria-label="Ganti Tema Gelap atau Terang" class="p-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition cursor-pointer" title="Ganti Tema">
+      <button onclick="toggleTheme()" aria-label="Ganti Tema Gelap atau Terang" class="p-2 sm:p-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition cursor-pointer" title="Ganti Tema">
         <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         <svg class="w-4 h-4 block dark:hidden text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
       </button>
@@ -42,75 +41,79 @@
   </header>
 
   <!-- Konten Utama Full Width -->
-  <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-12 flex-1">
-
-    <article class="w-full bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-6 sm:p-10 lg:p-12 leading-relaxed">
-      <header class="border-b border-gray-100 dark:border-white/[0.08] pb-6 mb-8">
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">Ketentuan Layanan &amp; Hak Cipta</h1>
-        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+  <main class="w-full max-w-[1440px] mx-auto px-3.5 sm:px-8 lg:px-12 py-7 sm:py-12 flex-1">
+    <article class="w-full bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-10 lg:p-12 leading-relaxed">
+      <header class="border-b border-gray-100 dark:border-white/[0.08] pb-4 sm:pb-6 mb-5 sm:mb-8">
+        <h1 class="text-lg sm:text-3xl font-extrabold tracking-tight mb-1.5 sm:mb-2">Ketentuan Layanan &amp; Hak Cipta</h1>
+        <p class="text-[11px] sm:text-sm text-gray-500 dark:text-gray-400">
           Berlaku efektif sejak 1 Januari 2026 &bull; Dikelola oleh Zazaza Studio
         </p>
       </header>
 
-      <div class="space-y-6 text-sm sm:text-base text-gray-600 dark:text-gray-300">
+      <div class="space-y-4 sm:space-y-6 text-xs sm:text-base text-gray-600 dark:text-gray-300">
         <p>
-          Selamat datang di <strong>ZK Downloader</strong>. Dengan mengakses, menempelkan tautan, maupun mengunduh berkas media melalui situs web ini, Anda menyatakan telah membaca, memahami, dan setuju untuk terikat oleh seluruh syarat dan ketentuan yang tercantum dalam dokumen Ketentuan Layanan ini. Apabila Anda tidak menyetujui bagian mana pun dari ketentuan ini, mohon untuk menghentikan penggunaan layanan ini.
+          Selamat datang di <strong>ZK Downloader</strong>. Dengan mengakses, menempelkan tautan, maupun mengunduh berkas media melalui situs web ini, Anda menyatakan telah membaca, memahami, dan setuju untuk terikat oleh seluruh syarat dan ketentuan yang tercantum dalam dokumen Ketentuan Layanan ini. Apabila Anda tidak menyetujui bagian mana pun dari ketentuan ini, mohon untuk segera menghentikan penggunaan layanan ini.
         </p>
 
-        <section class="space-y-3 pt-2">
-          <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">1. Ruang Lingkup Layanan Teknis</h2>
+        <section class="space-y-2 sm:space-y-3 pt-1 sm:pt-2">
+          <h2 class="text-sm sm:text-xl font-bold text-gray-900 dark:text-white">1. Ruang Lingkup Layanan Teknis</h2>
           <p>
-            <strong>ZK Downloader</strong> merupakan alat bantu teknis berbasis web yang berfungsi untuk mengonversi dan memfasilitasi penyimpanan sementara aliran video maupun audio yang tersedia secara publik di internet agar dapat diputar kembali secara luring (<em>offline</em>) pada perangkat pribadi pengguna.
+            <strong>ZK Downloader</strong> merupakan alat bantu teknis berbasis web yang berfungsi memfasilitasi pemutaran luring (<em>offline</em>) atas aliran video maupun audio yang telah dipublikasikan secara terbuka oleh pemiliknya di internet (seperti TikTok, Snack Video, Facebook, Instagram, dan X).
           </p>
           <p>
-            ZK Downloader tidak mengunggah, menyimpan secara permanen, mengindeks, maupun menghosting materi video atau musik di dalam basis data kami. Seluruh pemrosesan teknis dilakukan secara otomatis sesuai permintaan pengguna atas tautan publik yang diberikan.
-          </p>
-        </section>
-
-        <section class="space-y-3 pt-2">
-          <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">2. Penggunaan Pribadi &amp; Non-Komersial (Fair Use)</h2>
-          <p>
-            Layanan ini disediakan semata-mata untuk kepentingan penggunaan pribadi, pendidikan, referensi belajar, dan dokumentasi non-komersial sesuai prinsip penggunaan wajar (<em>fair use</em>). Anda bertanggung jawab penuh secara hukum atas setiap tautan yang Anda proses serta cara Anda memanfaatkan berkas media yang telah diunduh.
-          </p>
-          <p>
-            Pengguna dilarang keras memanfaatkan ZK Downloader untuk mengunduh konten yang bersifat privat, dilindungi kata sandi, melanggar ketentuan akses platform sumber, maupun menyebarluaskan ulang materi berhak cipta untuk tujuan komersial tanpa izin tertulis dari pemilik hak cipta yang sah.
+            ZK Downloader tidak mengunggah, tidak mengarsipkan secara permanen, tidak mengindeks, dan tidak menghosting materi video atau musik apa pun di dalam server maupun basis data kami. Seluruh pemrosesan teknis dilakukan secara langsung (<em>real-time</em>) atas permintaan pengguna berdasarkan tautan publik yang diberikan.
           </p>
         </section>
 
-        <section class="space-y-3 pt-2">
-          <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">3. Penghormatan Hak Kekayaan Intelektual &amp; Afiliasi</h2>
+        <section class="space-y-2 sm:space-y-3 pt-1 sm:pt-2">
+          <h2 class="text-sm sm:text-xl font-bold text-gray-900 dark:text-white">2. Penggunaan Pribadi, Non-Komersial &amp; Larangan Pelanggaran Hak Cipta</h2>
           <p>
-            ZK Downloader adalah layanan independen yang dikembangkan oleh <strong>Zazaza Studio</strong> dan tidak berafiliasi, tidak disponsori, serta tidak memiliki hubungan kemitraan resmi dengan TikTok, ByteDance, Facebook, Instagram, Meta, maupun X (Twitter).
+            Layanan ini disediakan <strong>secara tegas hanya untuk kepentingan penggunaan pribadi, pendidikan, referensi belajar, dan dokumentasi non-komersial</strong> sesuai prinsip penggunaan wajar (<em>fair use</em>). Anda bertanggung jawab penuh secara hukum atas setiap tautan yang Anda proses serta cara Anda memanfaatkan berkas media yang telah diunduh.
           </p>
           <p>
-            Seluruh merek dagang, logo, nama layanan, serta hak cipta atas konten video dan audio tetap menjadi milik penuh kreator, penerbit, atau pemegang lisensi aslinya. Kami menghormati hak kekayaan intelektual pihak lain dan akan menindaklanjuti setiap pemberitahuan pelanggaran hak cipta (DMCA) dengan memblokir pemrosesan tautan terkait apabila diperlukan.
+            Pengguna <strong>dilarang keras</strong> memanfaatkan ZK Downloader untuk:
+          </p>
+          <ul class="list-disc pl-4 sm:pl-5 space-y-1.5 sm:space-y-2">
+            <li>Mengunduh konten yang bersifat privat, dilindungi kata sandi, atau melewati pembatasan akses teknis serta proteksi hak cipta digital (DRM) dari platform sumber.</li>
+            <li>Mengunggah ulang (<em>re-upload</em>), mendistribusikan, menjual, atau memonetisasi ulang karya berhak cipta milik kreator lain untuk tujuan komersial tanpa izin tertulis dari pemilik hak cipta yang sah.</li>
+            <li>Menggunakan layanan ini pada platform yang secara tegas dilarang oleh kebijakan layanan kami (termasuk YouTube).</li>
+          </ul>
+        </section>
+
+        <section class="space-y-2 sm:space-y-3 pt-1 sm:pt-2">
+          <h2 class="text-sm sm:text-xl font-bold text-gray-900 dark:text-white">3. Penghormatan Hak Kekayaan Intelektual, Non-Afiliasi &amp; DMCA</h2>
+          <p>
+            ZK Downloader adalah layanan independen yang dikembangkan oleh <strong>Zazaza Studio</strong> dan tidak berafiliasi, tidak disponsori, serta tidak memiliki hubungan kemitraan resmi dengan TikTok, ByteDance, Snack Video (Joyo/Kuaishou), Facebook, Instagram, Meta, maupun X (Twitter).
+          </p>
+          <p>
+            Seluruh merek dagang, logo, nama layanan, serta hak cipta atas konten video dan audio tetap menjadi milik penuh kreator, penerbit, atau pemegang lisensi aslinya. Kami menghormati hak kekayaan intelektual pihak lain dan akan segera memblokir pemrosesan tautan atau domain tertentu apabila menerima pemberitahuan pelanggaran hak cipta (DMCA) yang sah.
           </p>
         </section>
 
-        <section class="space-y-3 pt-2">
-          <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">4. Larangan Penyalahgunaan Sistem</h2>
+        <section class="space-y-2 sm:space-y-3 pt-1 sm:pt-2">
+          <h2 class="text-sm sm:text-xl font-bold text-gray-900 dark:text-white">4. Larangan Penyalahgunaan Sistem</h2>
           <p>
             Untuk menjaga kestabilan server dan kenyamanan seluruh pengunjung, Anda setuju untuk tidak melakukan tindakan penyalahgunaan berikut:
           </p>
-          <ul class="list-disc pl-5 space-y-2">
+          <ul class="list-disc pl-4 sm:pl-5 space-y-1.5 sm:space-y-2">
             <li>Menggunakan skrip otomatis, <em>bot</em>, atau <em>scraper</em> yang membebani antarmuka pemrosesan ZK Downloader secara berlebihan.</li>
             <li>Mencoba menembus, memodifikasi, atau mengganggu keamanan infrastruktur server maupun jaringan pengiriman konten kami.</li>
             <li>Menggunakan layanan ini untuk aktivitas yang melanggar peraturan perundang-undangan yang berlaku di Republik Indonesia maupun hukum internasional.</li>
           </ul>
         </section>
 
-        <section class="space-y-3 pt-2">
-          <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">5. Penafian Garansi &amp; Batas Tanggung Jawab</h2>
+        <section class="space-y-2 sm:space-y-3 pt-1 sm:pt-2">
+          <h2 class="text-sm sm:text-xl font-bold text-gray-900 dark:text-white">5. Penafian Garansi &amp; Batas Tanggung Jawab</h2>
           <p>
             Layanan <strong>ZK Downloader</strong> disediakan sebagaimana adanya (<em>&ldquo;as is&rdquo;</em>) dan sebagaimana tersedia (<em>&ldquo;as available&rdquo;</em>) secara gratis. Zazaza Studio tidak memberikan jaminan bahwa layanan akan selalu bebas dari gangguan teknis sementara, perubahan struktur pada platform pihak ketiga, atau keterbatasan jaringan internet pengguna.
           </p>
           <p>
-            Dalam batas maksimal yang diizinkan oleh hukum yang berlaku, Zazaza Studio tidak bertanggung jawab atas kerugian langsung maupun tidak langsung yang timbul akibat penggunaan, ketidakmampuan menggunakan layanan, atau penyalahgunaan konten yang diunduh oleh pihak ketiga.
+            Dalam batas maksimal yang diizinkan oleh hukum yang berlaku, Zazaza Studio tidak bertanggung jawab atas kerugian langsung maupun tidak langsung yang timbul akibat penggunaan, ketidakmampuan menggunakan layanan, atau penyalahgunaan konten yang diunduh oleh pengguna.
           </p>
         </section>
 
-        <section class="space-y-3 pt-2">
-          <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">6. Perubahan Ketentuan Layanan</h2>
+        <section class="space-y-2 sm:space-y-3 pt-1 sm:pt-2">
+          <h2 class="text-sm sm:text-xl font-bold text-gray-900 dark:text-white">6. Perubahan Ketentuan Layanan</h2>
           <p>
             Zazaza Studio berhak untuk meninjau, memperbarui, atau mengubah isi Ketentuan Layanan ini kapan saja tanpa pemberitahuan sebelumnya. Perubahan akan langsung berlaku sejak dipublikasikan di halaman ini. Dengan terus menggunakan layanan setelah pembaruan dipublikasikan, Anda dianggap menyetujui ketentuan yang telah diperbarui tersebut.
           </p>
@@ -118,19 +121,18 @@
       </div>
     </article>
 
-    <div class="mt-8 flex justify-center">
-        <a href="/" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">
-            &larr; Kembali
-        </a>
+    <div class="mt-6 sm:mt-8 flex justify-center">
+      <a href="/" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">
+        &larr; Kembali ke Beranda
+      </a>
     </div>
-
   </main>
 
   <!-- Footer Full Width -->
-  <footer class="mt-14 border-t border-gray-200/70 dark:border-white/[0.08] bg-white dark:bg-[#0B0D11]">
-    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-400 text-center sm:text-left">
-      <div class="flex items-center justify-center sm:justify-start gap-2.5">
-        <div class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-[11px] shrink-0">ZK</div>
+  <footer class="mt-10 sm:mt-14 border-t border-gray-200/70 dark:border-white/[0.08] bg-white dark:bg-[#0B0D11]">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-2">
+        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-[10px] sm:text-[11px] shrink-0">ZK</div>
         <span>&copy; 2026 ZK Downloader &mdash; Dibuat oleh Zazaza Studio.</span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
