@@ -1,3 +1,4 @@
+const { isTwitterUrl, extractTwitterFast } = require("./x");
 const { isFacebookUrl, extractFacebookFast } = require("./fb");
 const { wrapStats } = require("./db");
 const express = require('express');
@@ -399,6 +400,42 @@ app.get('/api/formats', async (req, res) => {
       return res.json({ ...publicData, totalDownloads: stats.totalDownloads });
     } catch (fbErr) {
       console.warn("Jalur cepat Facebook fallback ke yt-dlp:", fbErr.message);
+    }
+  }
+
+  // Jalur khusus X (Twitter) agar cepat (1 detik) tanpa menunggu yt-dlp
+  if (isTwitterUrl(videoUrl)) {
+    try {
+      const tw = await extractTwitterFast(videoUrl);
+      const selectedFormats = [];
+      const directStreamMap = {};
+      if (tw.hdUrl) {
+        selectedFormats.push({ height: 720, resolution: "HD (720p)", ext: "mp4", sizeBytes: 0, sizeText: "Cepat" });
+        directStreamMap[720] = { url: tw.hdUrl, headers: { "User-Agent": "Mozilla/5.0" }, isNoWatermark: true, sizeBytes: 0 };
+      }
+      if (tw.sdUrl) {
+        selectedFormats.push({ height: 360, resolution: "SD (360p)", ext: "mp4", sizeBytes: 0, sizeText: "Hemat Kuota" });
+        directStreamMap[360] = { url: tw.sdUrl, headers: { "User-Agent": "Mozilla/5.0" }, isNoWatermark: true, sizeBytes: 0 };
+      }
+      stats.totalChecks += 1;
+      const publicData = {
+        title: tw.title,
+        thumbnail: tw.thumbnail,
+        duration: tw.duration,
+        uploader: tw.uploader,
+        platform: "X (Twitter)",
+        formats: selectedFormats
+      };
+      const bestUrl = tw.hdUrl || tw.sdUrl;
+      formatCache.set(videoUrl, {
+        time: Date.now(),
+        publicData,
+        directStreamMap,
+        bestAudioStream: { url: bestUrl, headers: { "User-Agent": "Mozilla/5.0" }, abr: 128 }
+      });
+      return res.json({ ...publicData, totalDownloads: stats.totalDownloads });
+    } catch (twErr) {
+      console.warn("Jalur cepat X/Twitter fallback ke yt-dlp:", twErr.message);
     }
   }
 
