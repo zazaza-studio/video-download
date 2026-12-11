@@ -24,14 +24,13 @@ app.get(["/about", "/contact", "/privacy", "/terms"], (req, res) => {
   res.redirect(301, "/info" + req.path);
 });
 app.get("/download", (req, res) => res.sendFile(path.join(__dirname, "public", "download.html")));
-app.get("/info/:page(about|contact|privacy|terms)", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "info", req.params.page + ".html"));
+app.get(["/info/about", "/info/contact", "/info/privacy", "/info/terms"], (req, res) => {
+  res.sendFile(path.join(__dirname, "public", req.path + ".html"));
 });
 
 app.use(compression());
 const PORT = process.env.PORT || 3000;
 
-["about","contact","privacy","terms"].forEach(p => app.get("/" + p + ".html", (req, res) => res.redirect(301, "/info/" + p + ".html")));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Penyimpanan statistik asli & permanen (Upstash Cloud + cadangan file lokal)
