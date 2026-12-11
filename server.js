@@ -1,3 +1,4 @@
+const { isTikTokUrl, extractTikTokFast } = require("./tiktok");
 const { isTwitterUrl, extractTwitterFast } = require("./x");
 const { isFacebookUrl, extractFacebookFast } = require("./fb");
 const { wrapStats } = require("./db");
@@ -436,6 +437,42 @@ app.get('/api/formats', async (req, res) => {
       return res.json({ ...publicData, totalDownloads: stats.totalDownloads });
     } catch (twErr) {
       console.warn("Jalur cepat X/Twitter fallback ke yt-dlp:", twErr.message);
+    }
+  }
+
+  // Jalur khusus TikTok agar cepat (1 detik) tanpa watermark
+  if (isTikTokUrl(videoUrl)) {
+    try {
+      const tt = await extractTikTokFast(videoUrl);
+      const selectedFormats = [];
+      const directStreamMap = {};
+      if (tt.hdUrl) {
+        selectedFormats.push({ height: 720, resolution: "HD Tanpa Watermark", ext: "mp4", sizeBytes: 0, sizeText: "Tanpa Watermark" });
+        directStreamMap[720] = { url: tt.hdUrl, headers: { "User-Agent": "Mozilla/5.0" }, isNoWatermark: true, sizeBytes: 0 };
+      }
+      if (tt.sdUrl) {
+        selectedFormats.push({ height: 480, resolution: "Hemat Kuota", ext: "mp4", sizeBytes: 0, sizeText: "Tanpa Watermark" });
+        directStreamMap[480] = { url: tt.sdUrl, headers: { "User-Agent": "Mozilla/5.0" }, isNoWatermark: true, sizeBytes: 0 };
+      }
+      stats.totalChecks += 1;
+      const publicData = {
+        title: tt.title,
+        thumbnail: tt.thumbnail,
+        duration: tt.duration,
+        uploader: tt.uploader,
+        platform: "TikTok",
+        formats: selectedFormats
+      };
+      const bestAudio = tt.audioUrl || tt.hdUrl || tt.sdUrl;
+      formatCache.set(videoUrl, {
+        time: Date.now(),
+        publicData,
+        directStreamMap,
+        bestAudioStream: { url: bestAudio, headers: { "User-Agent": "Mozilla/5.0" }, abr: 128 }
+      });
+      return res.json({ ...publicData, totalDownloads: stats.totalDownloads });
+    } catch (ttErr) {
+      console.warn("Jalur cepat TikTok fallback ke yt-dlp:", ttErr.message);
     }
   }
 
