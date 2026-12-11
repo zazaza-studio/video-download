@@ -9,6 +9,7 @@ const https = require('https');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+["about","contact","privacy","terms"].forEach(p => app.get("/" + p + ".html", (req, res) => res.redirect(301, "/info/" + p + ".html")));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Penyimpanan statistik asli & permanen (Upstash Cloud + cadangan file lokal)
