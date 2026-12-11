@@ -1,3 +1,4 @@
+(function(){["icon","shortcut icon","apple-touch-icon"].forEach(r=>{const l=document.createElement("link");l.rel=r;l.href="/favicon.ico?v=2";document.head.appendChild(l);});})();
 // Pengaturan Tema Gelap / Terang
 if (localStorage.getItem('vidsave-theme') === 'light') {
   document.documentElement.classList.remove('dark');
