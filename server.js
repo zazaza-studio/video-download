@@ -12,6 +12,22 @@ const http = require('http');
 const https = require('https');
 
 const app = express();
+
+// Clean URL & Redirect .html ke tanpa .html
+app.use((req, res, next) => {
+  if (req.path.endsWith(".html") && req.path !== "/index.html") {
+    return res.redirect(301, req.path.slice(0, -5));
+  }
+  next();
+});
+app.get(["/about", "/contact", "/privacy", "/terms"], (req, res) => {
+  res.redirect(301, "/info" + req.path);
+});
+app.get("/download", (req, res) => res.sendFile(path.join(__dirname, "public", "download.html")));
+app.get("/info/:page(about|contact|privacy|terms)", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "info", req.params.page + ".html"));
+});
+
 app.use(compression());
 const PORT = process.env.PORT || 3000;
 
