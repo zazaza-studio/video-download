@@ -1,3 +1,4 @@
+const { isFacebookUrl, extractFacebookFast } = require("./fb");
 const { wrapStats } = require("./db");
 const express = require('express');
 const { execFile } = require('child_process');
@@ -363,6 +364,42 @@ app.get('/api/formats', async (req, res) => {
   const cached = formatCache.get(videoUrl);
   if (cached && Date.now() - cached.time < 900000) {
     return res.json({ ...cached.publicData, totalDownloads: stats.totalDownloads });
+  }
+
+  // Jalur khusus Facebook agar cepat (1-2 detik) tanpa menunggu yt-dlp
+  if (isFacebookUrl(videoUrl)) {
+    try {
+      const fb = await extractFacebookFast(videoUrl);
+      const selectedFormats = [];
+      const directStreamMap = {};
+      if (fb.hdUrl) {
+        selectedFormats.push({ height: 720, resolution: "HD (720p)", ext: "mp4", sizeBytes: 0, sizeText: "Cepat" });
+        directStreamMap[720] = { url: fb.hdUrl, headers: { "User-Agent": "Mozilla/5.0" }, isNoWatermark: true, sizeBytes: 0 };
+      }
+      if (fb.sdUrl) {
+        selectedFormats.push({ height: 360, resolution: "SD (360p)", ext: "mp4", sizeBytes: 0, sizeText: "Hemat Kuota" });
+        directStreamMap[360] = { url: fb.sdUrl, headers: { "User-Agent": "Mozilla/5.0" }, isNoWatermark: true, sizeBytes: 0 };
+      }
+      stats.totalChecks += 1;
+      const publicData = {
+        title: fb.title,
+        thumbnail: fb.thumbnail,
+        duration: fb.duration,
+        uploader: fb.uploader,
+        platform: "Facebook",
+        formats: selectedFormats
+      };
+      const bestUrl = fb.hdUrl || fb.sdUrl;
+      formatCache.set(videoUrl, {
+        time: Date.now(),
+        publicData,
+        directStreamMap,
+        bestAudioStream: { url: bestUrl, headers: { "User-Agent": "Mozilla/5.0" }, abr: 128 }
+      });
+      return res.json({ ...publicData, totalDownloads: stats.totalDownloads });
+    } catch (fbErr) {
+      console.warn("Jalur cepat Facebook fallback ke yt-dlp:", fbErr.message);
+    }
   }
 
   // Jalur khusus Snack Video (s.snackvideo.com & snackvideo.com) agar cepat tanpa bergantung yt-dlp
