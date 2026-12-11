@@ -65,10 +65,10 @@ function toggleTheme() {
 
   const navLinks = [
     { href: '/', label: 'Beranda' },
-    { href: '/info/info/about', label: 'Tentang' },
-    { href: '/info/info/contact', label: 'Kontak' },
-    { href: '/info/info/privacy', label: 'Kebijakan Privasi' },
-    { href: '/info/info/terms', label: 'Ketentuan Layanan' }
+    { href: '/info/about', label: 'Tentang' },
+    { href: '/info/contact', label: 'Kontak' },
+    { href: '/info/privacy', label: 'Kebijakan Privasi' },
+    { href: '/info/terms', label: 'Ketentuan Layanan' }
   ];
 
   // 1. Ganti / Isi Header Otomatis
