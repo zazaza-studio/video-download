@@ -2,6 +2,7 @@ const compression = require("compression");
 const { isTikTokUrl, extractTikTokFast } = require("./tiktok");
 const { isTwitterUrl, extractTwitterFast } = require("./x");
 const { isFacebookUrl, extractFacebookFast } = require("./fb");
+const { isInstagramUrl, extractInstagramFast } = require("./ig");
 const { wrapStats } = require("./db");
 const express = require('express');
 const { execFile } = require('child_process');
@@ -383,6 +384,39 @@ app.get('/api/formats', async (req, res) => {
   const cached = formatCache.get(videoUrl);
   if (cached && Date.now() - cached.time < 900000) {
     return res.json({ ...cached.publicData, totalDownloads: stats.totalDownloads });
+  }
+
+  // Jalur khusus Instagram agar cepat (1-2 detik) tanpa menunggu yt-dlp
+  if (isInstagramUrl(videoUrl)) {
+    try {
+      const ig = await extractInstagramFast(videoUrl);
+      const selectedFormats = [
+        { height: 720, resolution: "HD (MP4)", ext: "mp4", sizeBytes: 0, sizeText: "Cepat" }
+      ];
+      const directStreamMap = {
+        720: { url: ig.hdUrl, headers: { "User-Agent": "Mozilla/5.0", "Referer": "https://www.instagram.com/" }, isNoWatermark: true, sizeBytes: 0 }
+      };
+      stats.totalChecks += 1;
+      if (UPSTASH_URL && UPSTASH_TOKEN) redisCmd(["INCR", "zk:checks"]);
+      logActivity("Cek Link", "Instagram", ig.title);
+      const publicData = {
+        title: ig.title,
+        thumbnail: ig.thumbnail,
+        duration: ig.duration,
+        uploader: ig.uploader,
+        platform: "Instagram",
+        formats: selectedFormats
+      };
+      formatCache.set(videoUrl, {
+        time: Date.now(),
+        publicData,
+        directStreamMap,
+        bestAudioStream: { url: ig.hdUrl, headers: { "User-Agent": "Mozilla/5.0", "Referer": "https://www.instagram.com/" }, abr: 128 }
+      });
+      return res.json({ ...publicData, totalDownloads: stats.totalDownloads });
+    } catch (igErr) {
+      console.warn("Jalur cepat Instagram fallback ke yt-dlp:", igErr.message);
+    }
   }
 
   // Jalur khusus Facebook agar cepat (1-2 detik) tanpa menunggu yt-dlp
