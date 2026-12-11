@@ -429,11 +429,11 @@ app.get('/api/formats', async (req, res) => {
       '--no-warnings',
       '--no-check-certificates',
       '--geo-bypass',
-      '--socket-timeout', '12',
+      "--socket-timeout", "8", "--no-check-formats", "--extractor-retries", "1", "--retries", "1",
       '--force-ipv4',
       videoUrl
     ],
-    { maxBuffer: 1024 * 1024 * 25, env: getEnvWithFfmpeg() },
+    { maxBuffer: 1024 * 1024 * 25, timeout: 20000, env: getEnvWithFfmpeg() },
     (err, stdout, stderr) => {
       if (err) {
         console.error('yt-dlp error:', stderr || err.message);
