@@ -80,9 +80,7 @@ function toggleTheme() {
     headerEl.innerHTML = `
       <div class="w-full max-w-[1440px] mx-auto px-3.5 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between">
         <a href="/" class="flex items-center gap-2.5 sm:gap-3 group" title="ZK Downloader Beranda">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-xs sm:text-sm tracking-tight shrink-0 neon-logo">
-            ZK
-          </div>
+          <img src="/favicon-96x96.png?v=3" alt="ZK Downloader" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shrink-0 neon-logo" />
           <div class="flex flex-col">
             <span class="font-bold text-sm sm:text-lg tracking-tight leading-none">ZK Downloader</span>
             <span class="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Download Video Tanpa Watermark Gratis</span>
@@ -115,7 +113,7 @@ function toggleTheme() {
     footerEl.innerHTML = `
       <div class="w-full max-w-[1440px] mx-auto px-3.5 sm:px-8 lg:px-12 py-5 sm:py-8 flex flex-col-reverse sm:flex-row items-center justify-between gap-3.5 sm:gap-4 text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 text-center sm:text-left">
         <div class="flex items-center justify-center sm:justify-start gap-2 pt-2.5 sm:pt-0 border-t border-gray-100 dark:border-white/[0.06] sm:border-0 w-full sm:w-auto">
-          <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-[10px] sm:text-[11px] shrink-0 neon-logo">ZK</div>
+          <img src="/favicon-96x96.png?v=3" alt="ZK" class="w-5 h-5 sm:w-6 sm:h-6 rounded-md shrink-0 neon-logo" />
           <span>&copy; 2026 ZK Downloader &mdash; Dibuat oleh Zazaza Studio.</span>
         </div>
         <nav aria-label="Navigasi Bawah" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 sm:gap-5">
