@@ -1,3 +1,4 @@
+const compression = require("compression");
 const { isTikTokUrl, extractTikTokFast } = require("./tiktok");
 const { isTwitterUrl, extractTwitterFast } = require("./x");
 const { isFacebookUrl, extractFacebookFast } = require("./fb");
@@ -11,6 +12,7 @@ const http = require('http');
 const https = require('https');
 
 const app = express();
+app.use(compression());
 const PORT = process.env.PORT || 3000;
 
 ["about","contact","privacy","terms"].forEach(p => app.get("/" + p + ".html", (req, res) => res.redirect(301, "/info/" + p + ".html")));
