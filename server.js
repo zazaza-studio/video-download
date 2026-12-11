@@ -11,14 +11,62 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Penghitung statistik asli (mulai dari 0 murni, aman untuk Google AdSense)
-const stats = {
+// Penyimpanan statistik asli & permanen (Upstash Cloud + cadangan file lokal)
+const STATS_FILE = path.join(__dirname, 'stats.json');
+const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL || '';
+const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || '';
+
+let stats = {
   startedAt: new Date().toISOString(),
+  totalVisits: 0,
   totalChecks: 0,
   totalDownloads: 0,
   byPlatform: {},
   recentLogs: []
 };
+
+try {
+  if (fs.existsSync(STATS_FILE)) {
+    stats = { ...stats, ...JSON.parse(fs.readFileSync(STATS_FILE, 'utf8')) };
+  }
+} catch (_) {}
+
+function saveLocalStats() {
+  try {
+    fs.writeFileSync(STATS_FILE, JSON.stringify(stats, null, 2));
+  } catch (_) {}
+}
+
+async function redisCmd(cmd) {
+  if (!UPSTASH_URL || !UPSTASH_TOKEN) return null;
+  try {
+    const r = await fetch(UPSTASH_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${UPSTASH_TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(cmd)
+    });
+    const d = await r.json();
+    return d.result;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function syncStatsFromCloud() {
+  if (!UPSTASH_URL || !UPSTASH_TOKEN) return;
+  const [v, c, d] = await Promise.all([
+    redisCmd(['GET', 'zk:visits']),
+    redisCmd(['GET', 'zk:checks']),
+    redisCmd(['GET', 'zk:downloads'])
+  ]);
+  if (v !== null) stats.totalVisits = Number(v) || 0;
+  if (c !== null) stats.totalChecks = Number(c) || 0;
+  if (d !== null) stats.totalDownloads = Number(d) || 0;
+}
+syncStatsFromCloud();
 
 function logActivity(action, platform, title) {
   const cleanPlatform = (platform || 'Video').toUpperCase();
@@ -30,6 +78,7 @@ function logActivity(action, platform, title) {
     judul: (title || '').slice(0, 50)
   });
   if (stats.recentLogs.length > 25) stats.recentLogs.pop();
+  saveLocalStats();
 }
 
 // Endpoint anti-tidur
@@ -37,9 +86,11 @@ app.get('/ping', (req, res) => {
   res.status(200).send('OK');
 });
 
-// Endpoint statistik
-app.get('/api/stats', (req, res) => {
+// Endpoint statistik (Cek laporan pengunjung & download di: https://zkdownloader.web.id/api/stats)
+app.get('/api/stats', async (req, res) => {
+  await syncStatsFromCloud();
   res.json({
+    totalVisits: stats.totalVisits,
     totalChecks: stats.totalChecks,
     totalDownloads: stats.totalDownloads,
     byPlatform: stats.byPlatform,
@@ -47,9 +98,19 @@ app.get('/api/stats', (req, res) => {
   });
 });
 
+// Rekam kunjungan pengunjung unik per sesi
+app.post('/api/track-visit', async (req, res) => {
+  stats.totalVisits += 1;
+  saveLocalStats();
+  if (UPSTASH_URL && UPSTASH_TOKEN) await redisCmd(['INCR', 'zk:visits']);
+  res.json({ totalVisits: stats.totalVisits, totalDownloads: stats.totalDownloads });
+});
+
 // Tambah hitungan download
-app.post('/api/track-download', (req, res) => {
+app.post('/api/track-download', async (req, res) => {
   stats.totalDownloads += 1;
+  saveLocalStats();
+  if (UPSTASH_URL && UPSTASH_TOKEN) await redisCmd(['INCR', 'zk:downloads']);
   res.json({ totalDownloads: stats.totalDownloads });
 });
 
@@ -317,6 +378,7 @@ app.get('/api/formats', async (req, res) => {
       ];
 
       stats.totalChecks += 1;
+      if (UPSTASH_URL && UPSTASH_TOKEN) redisCmd(['INCR', 'zk:checks']);
       logActivity('Cek Link', 'Snack Video', sv.title);
 
       const publicData = {
@@ -532,6 +594,7 @@ app.get('/api/formats', async (req, res) => {
         }
 
         stats.totalChecks += 1;
+        if (UPSTASH_URL && UPSTASH_TOKEN) redisCmd(['INCR', 'zk:checks']);
         logActivity('Cek Link', platformName, info.title);
 
         const publicData = {
@@ -569,6 +632,8 @@ app.get('/api/download', (req, res) => {
   }
 
   stats.totalDownloads += 1;
+  saveLocalStats();
+  if (UPSTASH_URL && UPSTASH_TOKEN) redisCmd(['INCR', 'zk:downloads']);
 
   const isAudio = height === 'mp3';
   const numHeight = Number(height);
