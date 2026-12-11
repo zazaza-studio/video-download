@@ -7,25 +7,25 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://zkdownloader.web.id/about.html</loc>
+    <loc>https://zkdownloader.web.id/info/about.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zkdownloader.web.id/contact.html</loc>
+    <loc>https://zkdownloader.web.id/info/contact.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zkdownloader.web.id/privacy.html</loc>
+    <loc>https://zkdownloader.web.id/info/privacy.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zkdownloader.web.id/terms.html</loc>
+    <loc>https://zkdownloader.web.id/info/terms.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
