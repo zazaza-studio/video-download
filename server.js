@@ -1,3 +1,4 @@
+const { wrapStats } = require("./db");
 const express = require('express');
 const { execFile } = require('child_process');
 const path = require('path');
@@ -17,14 +18,14 @@ const STATS_FILE = path.join(__dirname, 'stats.json');
 const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL || '';
 const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || '';
 
-let stats = {
+let stats = wrapStats({
   startedAt: new Date().toISOString(),
   totalVisits: 0,
   totalChecks: 0,
   totalDownloads: 0,
   byPlatform: {},
   recentLogs: []
-};
+});
 
 try {
   if (fs.existsSync(STATS_FILE)) {
