@@ -446,5 +446,31 @@ window.__trEnLabel = function(s) {
 
     loadFormats();
   </script>
+<script>
+(function(){
+  const map = [
+    [/HD Tanpa Watermark/gi, "HD No Watermark"],
+    [/Tanpa Watermark/gi, "No Watermark"],
+    [/Dengan Watermark/gi, "With Watermark"],
+    [/Hemat Kuota/gi, "Data Saver"],
+    [/Kualitas Tinggi/gi, "High Quality"],
+    [/Kualitas Sedang/gi, "Medium Quality"],
+    [/Kualitas Standar/gi, "Standard Quality"],
+    [/Suara Saja/gi, "Audio Only"],
+    [/Ekstrak suara jernih tanpa video/gi, "Extract clear audio without video"]
+  ];
+  function fix(root){
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    while((n = w.nextNode())){
+      let v = n.nodeValue, nv = v;
+      for(const [r, t] of map) nv = nv.replace(r, t);
+      if(nv !== v) n.nodeValue = nv;
+    }
+  }
+  new MutationObserver(() => fix(document.body)).observe(document.documentElement, {childList:true, subtree:true, characterData:true});
+  document.addEventListener("DOMContentLoaded", () => fix(document.body));
+})();
+</script>
 </body>
 </html>
