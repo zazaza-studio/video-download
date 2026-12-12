@@ -1,135 +1,201 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://zkdownloader.web.id/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/"/>
     <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://zkdownloader.web.id/en</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/tiktok</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/tiktok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/tiktok"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/tiktok"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zkdownloader.web.id/capcut</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zkdownloader.web.id/snackvideo</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zkdownloader.web.id/facebook</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zkdownloader.web.id/instagram</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zkdownloader.web.id/twitter</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zkdownloader.web.id/info/about</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://zkdownloader.web.id/info/contact</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://zkdownloader.web.id/info/privacy</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://zkdownloader.web.id/info/terms</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://zkdownloader.web.id/en</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/en/tiktok</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/tiktok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/tiktok"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/tiktok"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zkdownloader.web.id/capcut</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/capcut"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/capcut"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/capcut"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/en/capcut</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/capcut"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/capcut"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/capcut"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zkdownloader.web.id/snackvideo</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/snackvideo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/snackvideo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/snackvideo"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/en/snackvideo</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/snackvideo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/snackvideo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/snackvideo"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zkdownloader.web.id/facebook</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/facebook"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/facebook"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/facebook"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/en/facebook</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/facebook"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/facebook"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/facebook"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zkdownloader.web.id/instagram</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/instagram"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/instagram"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/instagram"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/en/instagram</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/instagram"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/instagram"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/instagram"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zkdownloader.web.id/twitter</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/twitter"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/twitter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/twitter"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/en/twitter</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/twitter"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/twitter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/twitter"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zkdownloader.web.id/info/about</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/info/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/info/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/info/about"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/en/info/about</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/info/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/info/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/info/about"/>
     <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zkdownloader.web.id/info/contact</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/info/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/info/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/info/contact"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/en/info/contact</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/info/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/info/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/info/contact"/>
     <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zkdownloader.web.id/info/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/info/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/info/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/info/privacy"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/en/info/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/info/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/info/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/info/privacy"/>
     <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://zkdownloader.web.id/info/terms</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/info/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/info/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/info/terms"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://zkdownloader.web.id/en/info/terms</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/info/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/info/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/info/terms"/>
     <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 </urlset>
