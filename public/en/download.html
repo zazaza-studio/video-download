@@ -83,6 +83,31 @@ window.__trEnLabel = function(s) {
     .replace(/Unduh Audio/gi, "Download Audio");
 };
 </script>
+<script>
+(function(){
+  const _fetch = window.fetch;
+  const map = [
+    [/HD Tanpa Watermark/gi, "HD No Watermark"],
+    [/Tanpa Watermark/gi, "No Watermark"],
+    [/Dengan Watermark/gi, "With Watermark"],
+    [/Hemat Kuota/gi, "Data Saver"],
+    [/Kualitas Tinggi/gi, "High Quality"],
+    [/Kualitas Sedang/gi, "Medium Quality"],
+    [/Kualitas Standar/gi, "Standard Quality"],
+    [/Suara Saja/gi, "Audio Only"],
+    [/• Cepat/gi, "• Fast"],
+    [/Ekstrak suara jernih tanpa video/gi, "Extract clear audio without video"]
+  ];
+  window.fetch = async function(...args){
+    const res = await _fetch.apply(this, args);
+    const ct = res.headers.get("content-type") || "";
+    if (!ct.includes("application/json")) return res;
+    let txt = await res.text();
+    for (const [r, t] of map) txt = txt.replace(r, t);
+    return new Response(txt, { status: res.status, statusText: res.statusText, headers: res.headers });
+  };
+})();
+</script>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased bg-[#FAFAFA] text-gray-900 dark:bg-[#0B0D11] dark:text-gray-100 transition-colors">
 
@@ -446,31 +471,5 @@ window.__trEnLabel = function(s) {
 
     loadFormats();
   </script>
-<script>
-(function(){
-  const map = [
-    [/HD Tanpa Watermark/gi, "HD No Watermark"],
-    [/Tanpa Watermark/gi, "No Watermark"],
-    [/Dengan Watermark/gi, "With Watermark"],
-    [/Hemat Kuota/gi, "Data Saver"],
-    [/Kualitas Tinggi/gi, "High Quality"],
-    [/Kualitas Sedang/gi, "Medium Quality"],
-    [/Kualitas Standar/gi, "Standard Quality"],
-    [/Suara Saja/gi, "Audio Only"],
-    [/Ekstrak suara jernih tanpa video/gi, "Extract clear audio without video"]
-  ];
-  function fix(root){
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let n;
-    while((n = w.nextNode())){
-      let v = n.nodeValue, nv = v;
-      for(const [r, t] of map) nv = nv.replace(r, t);
-      if(nv !== v) n.nodeValue = nv;
-    }
-  }
-  new MutationObserver(() => fix(document.body)).observe(document.documentElement, {childList:true, subtree:true, characterData:true});
-  document.addEventListener("DOMContentLoaded", () => fix(document.body));
-})();
-</script>
 </body>
 </html>
