@@ -14,6 +14,7 @@ const http = require('http');
 const https = require('https');
 
 const app = express();
+app.use(compression());
 
 // Clean URL & Redirect .html ke tanpa .html
 app.use((req, res, next) => {
