@@ -25,6 +25,9 @@ app.use((req, res, next) => {
 app.get(["/about", "/contact", "/privacy", "/terms"], (req, res) => {
   res.redirect(301, "/info" + req.path);
 });
+app.get(["/tiktok", "/capcut", "/snackvideo", "/facebook", "/instagram", "/twitter"], (req, res) => {
+  res.sendFile(path.join(__dirname, "public", req.path + ".html"));
+});
 app.get("/download", (req, res) => res.sendFile(path.join(__dirname, "public", "download.html")));
 app.get(["/info/about", "/info/contact", "/info/privacy", "/info/terms"], (req, res) => {
   res.sendFile(path.join(__dirname, "public", req.path + ".html"));

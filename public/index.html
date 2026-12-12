@@ -49,6 +49,10 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon-96x96.png?v=6" />
   <link rel="apple-touch-icon" href="/assets/images/favicon-96x96.png?v=6" />
   <meta property="og:image" content="https://zkdownloader.web.id/assets/images/favicon-96x96.png?v=6" />
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah ZK Downloader benar-benar gratis dan tanpa batas unduhan?","acceptedAnswer":{"@type":"Answer","text":"Ya, ZK Downloader 100% gratis digunakan tanpa biaya langganan, tanpa kuota harian, dan tanpa perlu membuat akun maupun login terlebih dahulu."}},{"@type":"Question","name":"Platform media sosial apa saja yang didukung oleh ZK Downloader?","acceptedAnswer":{"@type":"Answer","text":"Anda dapat mengunduh video publik dari TikTok (mendukung unduhan bersih tanpa watermark), CapCut (video template maupun postingan publik tanpa watermark), Snack Video (termasuk link pendek sck.io), Facebook, Instagram (Reels maupun video feed), serta X (Twitter)."}},{"@type":"Question","name":"Bagaimana cara download video TikTok, CapCut &amp; Snack Video tanpa watermark di sini?","acceptedAnswer":{"@type":"Answer","text":"Buka video TikTok, template CapCut, atau Snack Video yang diinginkan, ketuk ikon Bagikan lalu pilih Salin Tautan. Tempel tautan tersebut ke kotak input ZK Downloader, klik Download, dan pilih kualitas yang tersedia untuk menyimpannya tanpa tanda air."}},{"@type":"Question","name":"Bisakah ZK Downloader digunakan di HP Android dan iPhone?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Tampilan ZK Downloader sudah dioptimalkan untuk layar ponsel maupun komputer, sehingga dapat dijalankan langsung melalui Google Chrome, Safari, Firefox, atau browser bawaan HP tanpa perlu menginstal aplikasi."}},{"@type":"Question","name":"Di mana lokasi file video atau audio yang sudah selesai diunduh?","acceptedAnswer":{"@type":"Answer","text":"Secara otomatis, browser akan menyimpan seluruh hasil unduhan ke dalam folder Downloads (Unduhan) di penyimpanan internal HP maupun komputer Anda, dan langsung muncul di galeri atau pemutar media."}},{"@type":"Question","name":"Apakah bisa mengunduh suaranya saja (Audio Only) tanpa video?","acceptedAnswer":{"@type":"Answer","text":"Tentu bisa. Setelah menempelkan link video dan menekan tombol Download, klik tombol Download MP3 untuk mengunduh trek audionya saja dengan ukuran file yang jauh lebih ringan."}}]}
+  </script>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased bg-[#FAFAFA] text-gray-900 dark:bg-[#0B0D11] dark:text-gray-100 transition-colors">
 
@@ -81,16 +85,15 @@
         Simpan video favoritmu dari TikTok, CapCut, Snack Video, Facebook, Instagram Reels, hingga X (Twitter) tanpa watermark dalam hitungan detik langsung dari browser.
       </p>
 
-      <!-- Badge Platform -->
-      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-4 sm:mb-5 text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">
-        <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">TikTok</span>
-        <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">CapCut</span>
-        <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">Snack Video</span>
-        <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">Facebook</span>
-        <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">Instagram Reels</span>
-        <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">X / Twitter</span>
-        <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08]">MP4 &amp; Audio</span>
-      </div>
+            <!-- Navigasi Halaman Khusus Platform -->
+      <nav aria-label="Pilih Platform Downloader" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-4 sm:mb-5 text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">
+        <a href="/tiktok" data-plat="tiktok" class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08] hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition">TikTok</a>
+        <a href="/capcut" data-plat="capcut" class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08] hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition">CapCut</a>
+        <a href="/snackvideo" data-plat="snackvideo" class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08] hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition">Snack Video</a>
+        <a href="/facebook" data-plat="facebook" class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08] hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition">Facebook</a>
+        <a href="/instagram" data-plat="instagram" class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08] hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition">Instagram Reels</a>
+        <a href="/twitter" data-plat="twitter" class="px-2.5 sm:px-3 py-1 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/[0.08] hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition">X / Twitter</a>
+      </nav>
 
       <!-- Form Input -->
       <form onsubmit="goToDownloadPage(event)" class="w-full">
@@ -101,8 +104,8 @@
             required
             oninput="prefetchVideo(this.value)"
             aria-label="Tempel link video"
-            placeholder="Link TikTok, CapCut, Snack, IG, FB, dan X"
-            class="flex-1 min-w-0 px-3.5 sm:px-5 py-3 sm:py-4 text-xs sm:text-base bg-transparent focus:outline-none placeholder-gray-400 dark:placeholder-gray-500"
+            placeholder="Tempel link tautan disini"
+            class="flex-1 min-w-0 px-3.5 sm:px-5 py-3 sm:py-4 text-xs sm:text-base bg-transparent focus:outline-none placeholder:italic placeholder:text-[12px] placeholder-gray-400 dark:placeholder-gray-500"
           />
           <button
             type="button"
