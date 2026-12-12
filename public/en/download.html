@@ -66,6 +66,23 @@
   <link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/download" />
   <link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/download" />
   <link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/download" />
+<script>
+window.__trEnLabel = function(s) {
+  if (!s) return s;
+  return String(s)
+    .replace(/HD No Watermark/gi, "HD No Watermark")
+    .replace(/No Watermark/gi, "No Watermark")
+    .replace(/Dengan Watermark/gi, "With Watermark")
+    .replace(/Kualitas Standar/gi, "Standard Quality")
+    .replace(/Kualitas Sedang/gi, "Medium Quality")
+    .replace(/Kualitas Tinggi/gi, "High Quality")
+    .replace(/Data Saver/gi, "Data Saver")
+    .replace(/Suara Saja/gi, "Audio Only")
+    .replace(/Ekstrak suara jernih tanpa video/gi, "Extract clear audio without video")
+    .replace(/Unduh Video/gi, "Download Video")
+    .replace(/Unduh Audio/gi, "Download Audio");
+};
+</script>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased bg-[#FAFAFA] text-gray-900 dark:bg-[#0B0D11] dark:text-gray-100 transition-colors">
 
@@ -335,7 +352,7 @@
           incrementLiveCount(data.totalDownloads);
         }
 
-        document.title = `Download ${data.title} — ZK Downloader`;
+        document.title = `Download ${window.__trEnLabel(data.title)} — ZK Downloader`;
         document.getElementById('thumbImg').src = data.thumbnail || 'https://placehold.co/600x400/131720/9ca3af?text=ZK+Downloader';
         document.getElementById('durationBadge').textContent = formatDuration(data.duration);
         document.getElementById('platformBadge').textContent = data.platform;
