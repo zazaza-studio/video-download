@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose MP4 Video &amp; Audio Download Quality — ZK Downloader</title>
+  <meta name="description" content="Pilih kualitas video MP4 atau ekstrak audio jernih secara gratis tanpa batas di ZK Downloader." />
+  <meta name="robots" content="noindex, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZK Downloader" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:url" content="https://zkdownloader.web.id/en/download" />
+  <meta property="og:title" content="Choose MP4 Video &amp; Audio Download Quality — ZK Downloader" />
+  <meta property="og:description" content="Pilih kualitas video MP4 atau ekstrak audio jernih secara gratis tanpa batas di ZK Downloader." />
+  <meta property="og:image" content="https://zkdownloader.web.id/assets/images/og-banner.png" />
+  <meta property="og:image:secure_url" content="https://zkdownloader.web.id/assets/images/og-banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://zkdownloader.web.id/en/download" />
+  <meta name="twitter:title" content="Choose MP4 Video &amp; Audio Download Quality — ZK Downloader" />
+  <meta name="twitter:description" content="Pilih kualitas video MP4 atau ekstrak audio jernih secara gratis tanpa batas di ZK Downloader." />
+  <meta name="twitter:image" content="https://zkdownloader.web.id/assets/images/og-banner.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .loader {
+      border: 3px solid rgba(59, 130, 246, 0.2);
+      border-top: 3px solid #3B82F6;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      animation: spin 0.75s linear infinite;
+    }
+    .btn-loader {
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top: 2px solid #ffffff;
+      border-radius: 50%;
+      width: 14px;
+      height: 14px;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+  <link rel="icon" href="/favicon.ico?v=6" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon-96x96.png?v=6" />
+  <link rel="apple-touch-icon" href="/assets/images/favicon-96x96.png?v=6" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zkdownloader.web.id/" },
+      { "@type": "ListItem", "position": 2, "name": "Download", "item": "https://zkdownloader.web.id/en/download" }
+    ]
+  }
+  </script>
+  <link rel="alternate" hreflang="id" href="https://zkdownloader.web.id/en/download" />
+  <link rel="alternate" hreflang="en" href="https://zkdownloader.web.id/en/download" />
+  <link rel="alternate" hreflang="x-default" href="https://zkdownloader.web.id/en/download" />
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased bg-[#FAFAFA] text-gray-900 dark:bg-[#0B0D11] dark:text-gray-100 transition-colors">
+
+  <!-- Navbar Atas Full Width -->
+  <header class="w-full border-b border-gray-200/70 dark:border-white/[0.08] bg-white/85 dark:bg-[#0B0D11]/85 backdrop-blur-md sticky top-0 z-20">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between">
+      <a href="/en" class="flex items-center gap-2.5 sm:gap-3 group" title="ZK Downloader Home">
+        <img src="/assets/images/favicon-96x96.png?v=6" alt="ZK Downloader Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shadow-sm shrink-0" />
+        <div class="flex flex-col">
+          <span class="font-bold text-sm sm:text-lg tracking-tight leading-none">ZK Downloader</span>
+          <span class="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Unlimited Free Video Downloader</span>
+        </div>
+      </a>
+
+      <button onclick="toggleTheme()" aria-label="Ganti Tema Gelap atau Terang" class="p-2 sm:p-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition cursor-pointer" title="Ganti Tema">
+        <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg class="w-4 h-4 block dark:hidden text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="w-full max-w-[1440px] mx-auto px-3.5 sm:px-8 lg:px-12 py-6 sm:py-12 flex-1">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- State Loading -->
+      <div id="loadingState" class="py-12 sm:py-14 flex flex-col items-center justify-center text-center bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-8">
+        <div class="loader mb-3.5"></div>
+        <h1 class="font-bold text-sm sm:text-lg mb-1">Preparing Video &amp; Download Options...</h1>
+        <p class="text-[11px] sm:text-sm text-gray-500 dark:text-gray-400 max-w-md">
+          Server ZK Downloader sedang memproses tautan. Mohon tunggu sebentar.
+        </p>
+      </div>
+
+      <!-- State Error -->
+      <div id="errorState" class="hidden bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-2xl p-6 sm:p-8 text-center">
+        <h1 class="font-bold text-red-700 dark:text-red-300 text-base sm:text-lg mb-2">Failed to Load Video Information</h1>
+        <p id="errorMessage" class="text-xs sm:text-sm text-red-600 dark:text-red-400 mb-5 max-w-md mx-auto"></p>
+        <a href="/en" class="inline-block bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+          + Download Another Link
+        </a>
+      </div>
+
+      <!-- Hasil Video & Pilihan Resolusi -->
+      <div id="resultContent" class="hidden space-y-4 sm:space-y-5">
+        
+        <!-- Kartu Info Video (Center di HP & Laptop) -->
+        <section class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200 dark:border-white/10 p-4 sm:p-6 flex flex-col gap-3.5 sm:gap-4 items-center text-center">
+          <div class="relative w-44 sm:w-56 h-44 sm:h-36 mx-auto rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-900 shrink-0 border border-gray-200/50 dark:border-white/5 shadow-xs">
+            <img id="thumbImg" src="" alt="Pratinjau Thumbnail Video" class="w-full h-full object-cover" />
+            <span id="durationBadge" class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-medium px-2 py-0.5 rounded-md">
+              00:00
+            </span>
+          </div>
+          <div class="w-full min-w-0 flex flex-col items-center">
+            <span id="platformBadge" class="inline-block text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/15 px-2.5 py-0.5 rounded mb-1.5">
+              VIDEO
+            </span>
+            <h1 id="videoTitle" class="font-bold text-xs sm:text-lg leading-snug mb-1 line-clamp-2 max-w-xl"></h1>
+            <p id="videoAuthor" class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400"></p>
+          </div>
+        </section>
+
+        <!-- Daftar Pilihan Unduhan -->
+        <section class="bg-white dark:bg-[#131720] rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-gray-100 dark:border-white/[0.07] flex items-center justify-between">
+            <h2 class="font-bold text-xs sm:text-base">Choose Download Quality &amp; Format</h2>
+            <span class="text-[10px] sm:text-xs text-gray-400">Free &bull; Unlimited</span>
+          </div>
+
+          <div id="resolutionList" class="divide-y divide-gray-100 dark:divide-white/[0.06]"></div>
+        </section>
+
+        <!-- Baris Rata Kiri - Tengah - Kanan Sejajar 1 Baris (Proporsi Awal) -->
+        <div class="pt-1 w-full flex items-center justify-between gap-1.5 sm:gap-3">
+          <!-- Rata Kiri: Penghitung Asli -->
+          <div class="inline-flex items-center justify-center gap-1 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white dark:bg-[#131720] border border-gray-200 dark:border-white/10 text-[10px] sm:text-xs text-gray-600 dark:text-gray-300 whitespace-nowrap shrink-0">
+            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span><strong id="liveDownloadCount" class="font-bold text-gray-900 dark:text-white">0</strong> Downloads</span>
+          </div>
+
+          <!-- Tengah: Tombol Download Another Link -->
+          <a href="/en" class="bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-[11px] sm:text-sm px-3.5 sm:px-7 py-2 sm:py-3 rounded-xl transition inline-flex items-center justify-center gap-1.5 sm:gap-2 shadow-md shadow-blue-600/20 whitespace-nowrap shrink-0">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>Download Another Link</span>
+          </a>
+
+          <!-- Rata Kanan: Status Jalur -->
+          <div class="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white dark:bg-[#131720] border border-gray-200 dark:border-white/10 text-[10px] sm:text-xs text-gray-600 dark:text-gray-300 whitespace-nowrap shrink-0">
+            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span class="font-semibold text-blue-600 dark:text-blue-400">Free . Fast</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- KONTEN SEO FULL LEBAR LAYAR -->
+    <div class="w-full mt-10 sm:mt-12 space-y-8 sm:space-y-10">
+
+      <!-- Artikel Panduan Pemilihan Resolusi -->
+      <article class="w-full bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-5 sm:p-10 leading-relaxed">
+        <h2 class="text-base sm:text-2xl font-bold mb-3 sm:mb-4">Complete Guide to Choosing MP4 Video &amp; Audio Quality on ZK Downloader</h2>
+        <p class="text-xs sm:text-base text-gray-600 dark:text-gray-300 mb-3.5 sm:mb-4">
+          Every video link you paste into <strong>ZK Downloader</strong> is automatically analyzed to display the best video and audio quality options for sharing on social media or daily stories. Choosing the right quality helps save mobile data while keeping your device storage free.
+        </p>
+        <p class="text-xs sm:text-base text-gray-600 dark:text-gray-300 mb-5 sm:mb-6">
+          All video download options above include a full audio track in an <strong>MP4</strong> container so they can be played immediately on Android, iPhone, Windows, or macOS media players without extra conversion.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 text-[11px] sm:text-sm">
+          <div class="p-4 sm:p-5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
+            <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base mb-1 sm:mb-1.5">Standard Quality (MP4)</h3>
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+              The best balance between visual clarity and compact file size for posting to stories or watching crisply on your smartphone screen every day.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
+            <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base mb-1 sm:mb-1.5">Data Saver (MP4)</h3>
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+              The lightest file size with super-fast download speeds—ideal when your internet connection is slow or internal phone storage is nearly full.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.06]">
+            <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base mb-1 sm:mb-1.5">Audio Only</h3>
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+              Extracts a crystal-clear audio track without video, convenient for saving podcasts, lectures, talks, or background music for offline listening.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FAQ Seputar Proses Unduhan -->
+      <section class="w-full">
+        <div class="text-center mb-6 sm:mb-8">
+          <h2 class="text-base sm:text-2xl font-bold mb-1.5 sm:mb-2">Frequently Asked Questions About Downloads</h2>
+          <p class="text-[11px] sm:text-sm text-gray-500 dark:text-gray-400">Important details when selecting formats and downloading files on ZK Downloader.</p>
+        </div>
+
+        <div class="space-y-2.5 sm:space-y-3">
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-4 sm:p-6">
+            <summary class="font-semibold text-xs sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>How does the file download process work when I click the button?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-2.5 sm:mt-3 text-[11px] sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              When you click the download button, ZK Downloader streams the video or audio directly to your browser’s built-in download manager so progress is visible right away and finishes faster.
+            </p>
+          </details>
+
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-4 sm:p-6">
+            <summary class="font-semibold text-xs sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Does every downloaded file have a unique filename?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-2.5 sm:mt-3 text-[11px] sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Yes, ZK Downloader automatically assigns a unique filename based on a snippet of the video title and a random numeric code so files in your gallery or downloads folder never overwrite each other.
+            </p>
+          </details>
+
+          <details class="group bg-white dark:bg-[#131720] rounded-2xl border border-gray-200/80 dark:border-white/[0.08] p-4 sm:p-6">
+            <summary class="font-semibold text-xs sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Are downloaded files safe to play on all devices?</span>
+              <span class="text-blue-500 font-bold group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <p class="mt-2.5 sm:mt-3 text-[11px] sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Yes, all video files are packaged in industry-standard <strong>MP4</strong> format and audio in highly compatible formats so they play directly in Android galleries, iPhones, or computer media players without extra apps.
+            </p>
+          </details>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Footer Full Width -->
+  <footer class="mt-10 sm:mt-14 border-t border-gray-200/70 dark:border-white/[0.08] bg-white dark:bg-[#0B0D11]">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-2">
+        <img src="/assets/images/favicon-96x96.png?v=6" alt="ZK Downloader" class="w-5 h-5 sm:w-6 sm:h-6 rounded-md object-cover shrink-0" />
+        <span>&copy; 2026 ZK Downloader &mdash; Dibuat oleh Zazaza Studio.</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+        <a href="/en" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Home</a>
+        <a href="/en/info/about" class="hover:text-blue-600 dark:hover:text-blue-400 transition">About</a>
+        <a href="/en/info/contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Contact</a>
+        <a href="/en/info/privacy" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Privacy Policy</a>
+        <a href="/en/info/terms" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/layout.js"></script>
+
+  <script>
+    if (localStorage.getItem('vidsave-theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('vidsave-theme', isDark ? 'dark' : 'light');
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const videoUrl = params.get('url');
+    let currentFormats = [];
+    let currentVideoTitle = 'ZK-Downloader';
+
+    function formatDuration(sec) {
+      if (!sec || isNaN(sec)) return 'HD';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function makeUniqueFilename(title, height) {
+      const words = (title || '')
+        .replace(/[^a-zA-Z0-9\s]/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter((w) => w.length > 0);
+
+      const lastTwoWords = words.length >= 2
+        ? words.slice(-2).join('-')
+        : (words[0] || 'ZK-Video');
+
+      const random4Digits = Math.floor(1000 + Math.random() * 9000);
+
+      if (height === 'mp3') {
+        return `${lastTwoWords}-${random4Digits}.m4a`;
+      }
+      return `${lastTwoWords}-${random4Digits}.mp4`;
+    }
+
+    function incrementLiveCount(newCountFromServer) {
+      const el = document.getElementById('liveDownloadCount');
+      if (!el) return;
+      if (typeof newCountFromServer === 'number') {
+        el.textContent = newCountFromServer.toLocaleString('id-ID');
+      } else {
+        const current = parseInt(el.textContent.replace(/\D/g, ''), 10) || 0;
+        el.textContent = (current + 1).toLocaleString('id-ID');
+      }
+    }
+
+    async function loadFormats() {
+      if (!videoUrl) {
+        showError('Video link not found. Please return to the home page and paste a video link.');
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/formats?url=${encodeURIComponent(videoUrl)}`);
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+          throw new Error(data.error || 'Gagal memuat info video.');
+        }
+
+        currentFormats = data.formats || [];
+        currentVideoTitle = data.title || 'ZK-Downloader';
+
+        if (typeof data.totalDownloads === 'number') {
+          incrementLiveCount(data.totalDownloads);
+        }
+
+        document.title = `Download ${data.title} — ZK Downloader`;
+        document.getElementById('thumbImg').src = data.thumbnail || 'https://placehold.co/600x400/131720/9ca3af?text=ZK+Downloader';
+        document.getElementById('durationBadge').textContent = formatDuration(data.duration);
+        document.getElementById('platformBadge').textContent = data.platform;
+        document.getElementById('videoTitle').textContent = data.title;
+        document.getElementById('videoAuthor').textContent = data.uploader;
+
+        const listEl = document.getElementById('resolutionList');
+        listEl.innerHTML = '';
+
+        currentFormats.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'px-3.5 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-4 hover:bg-gray-50/70 dark:hover:bg-white/[0.02] transition';
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0">
+                MP4
+              </div>
+              <div class="min-w-0">
+                <div class="font-semibold text-xs sm:text-base flex items-center truncate">
+                  ${item.resolution}
+                </div>
+                <div class="text-[10px] sm:text-xs text-gray-400 truncate">Video + Audio &bull; ${item.sizeText}</div>
+              </div>
+            </div>
+            <button
+              onclick="triggerDownload(this, '${item.height}', ${index})"
+              class="bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white text-[11px] sm:text-sm font-semibold px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 shadow-xs min-w-[96px] sm:min-w-[125px]"
+            >
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Download</span>
+            </button>
+          `;
+          listEl.appendChild(row);
+        });
+
+        const audioRow = document.createElement('div');
+        audioRow.className = 'px-3.5 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-4 bg-gray-50/40 dark:bg-white/[0.015] hover:bg-gray-50 dark:hover:bg-white/[0.03] transition';
+        audioRow.innerHTML = `
+          <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0">
+              MP3
+            </div>
+            <div class="min-w-0">
+              <div class="font-semibold text-xs sm:text-base truncate">Audio Only (128–320 kbps)</div>
+              <div class="text-[10px] sm:text-xs text-gray-400 truncate">Extract crisp audio without video</div>
+            </div>
+          </div>
+          <button
+            onclick="triggerDownload(this, 'mp3', -1)"
+            class="bg-gray-900 hover:bg-gray-800 dark:bg-white/10 dark:hover:bg-white/20 text-white text-[11px] sm:text-sm font-semibold px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 min-w-[106px] sm:min-w-[140px]"
+          >
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Download MP3</span>
+          </button>
+        `;
+        listEl.appendChild(audioRow);
+
+        document.getElementById('loadingState').classList.add('hidden');
+        document.getElementById('resultContent').classList.remove('hidden');
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    function showError(msg) {
+      document.getElementById('loadingState').classList.add('hidden');
+      document.getElementById('errorMessage').textContent = msg;
+      document.getElementById('errorState').classList.remove('hidden');
+    }
+
+    // Unduhan langsung via streaming browser native (tanpa fetch().blob() agar cepat & tidak menahan RAM)
+    function triggerDownload(btn, height, formatIndex) {
+      if (btn.disabled) return;
+      const originalHTML = btn.innerHTML;
+      const filename = makeUniqueFilename(currentVideoTitle, height);
+
+      btn.disabled = true;
+      btn.classList.add('opacity-80', 'cursor-wait');
+      btn.innerHTML = `<span class="btn-loader"></span><span>Starting...</span>`;
+
+      const downloadUrl = `/api/download?url=${encodeURIComponent(videoUrl)}&height=${encodeURIComponent(height)}&filename=${encodeURIComponent(filename)}`;
+      window.location.assign(downloadUrl);
+
+      setTimeout(() => {
+        incrementLiveCount();
+        btn.disabled = false;
+        btn.classList.remove('opacity-80', 'cursor-wait');
+        btn.innerHTML = originalHTML;
+      }, 2200);
+    }
+
+    loadFormats();
+  </script>
+</body>
+</html>

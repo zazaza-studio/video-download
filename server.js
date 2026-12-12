@@ -30,6 +30,22 @@ app.get(["/tiktok", "/capcut", "/snackvideo", "/facebook", "/instagram", "/twitt
   res.sendFile(path.join(__dirname, "public", req.path + ".html"));
 });
 app.get("/download", (req, res) => res.sendFile(path.join(__dirname, "public", "download.html")));
+
+// Rute Halaman Bahasa Inggris (/en)
+app.get("/en", (req, res) => res.sendFile(path.join(__dirname, "public", "en", "index.html")));
+app.get(["/en/about", "/en/contact", "/en/privacy", "/en/terms"], (req, res) => {
+  res.redirect(301, "/en/info/" + req.path.replace("/en/", ""));
+});
+app.get(["/en/tiktok", "/en/capcut", "/en/snackvideo", "/en/facebook", "/en/instagram", "/en/twitter"], (req, res) => {
+  const slug = req.path.replace("/en/", "");
+  res.sendFile(path.join(__dirname, "public", "en", slug + ".html"));
+});
+app.get("/en/download", (req, res) => res.sendFile(path.join(__dirname, "public", "en", "download.html")));
+app.get(["/en/info/about", "/en/info/contact", "/en/info/privacy", "/en/info/terms"], (req, res) => {
+  const slug = req.path.replace("/en/info/", "");
+  res.sendFile(path.join(__dirname, "public", "en", "info", slug + ".html"));
+});
+
 app.get(["/info/about", "/info/contact", "/info/privacy", "/info/terms"], (req, res) => {
   res.sendFile(path.join(__dirname, "public", req.path + ".html"));
 });
