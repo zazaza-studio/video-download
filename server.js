@@ -50,7 +50,6 @@ app.get(["/info/about", "/info/contact", "/info/privacy", "/info/terms"], (req, 
   res.sendFile(path.join(__dirname, "public", req.path + ".html"));
 });
 
-app.use(compression());
 const PORT = process.env.PORT || 3000;
 
 app.use(express.static(path.join(__dirname, 'public')));
@@ -264,6 +263,12 @@ function pipeRemoteMedia(mediaUrl, reqHeaders, res, filename, contentType, onFal
 
 // Cache 15 menit menyimpan hasil analisis & direct URL untuk semua platform
 const formatCache = new Map();
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, val] of formatCache) {
+    if (now - val.time > 900000) formatCache.delete(key);
+  }
+}, 600000);
 
 function isSnackVideoUrl(rawUrl) {
   return /(snackvideo\.com|sck\.io)/i.test(rawUrl);
@@ -488,6 +493,8 @@ app.get('/api/formats', async (req, res) => {
         directStreamMap[360] = { url: fb.sdUrl, headers: { "User-Agent": "Mozilla/5.0" }, isNoWatermark: true, sizeBytes: 0 };
       }
       stats.totalChecks += 1;
+      if (UPSTASH_URL && UPSTASH_TOKEN) redisCmd(["INCR", "zk:checks"]);
+      logActivity("Cek Link", "Facebook", fb.title);
       const publicData = {
         title: fb.title,
         thumbnail: fb.thumbnail,
@@ -524,6 +531,8 @@ app.get('/api/formats', async (req, res) => {
         directStreamMap[360] = { url: tw.sdUrl, headers: { "User-Agent": "Mozilla/5.0" }, isNoWatermark: true, sizeBytes: 0 };
       }
       stats.totalChecks += 1;
+      if (UPSTASH_URL && UPSTASH_TOKEN) redisCmd(["INCR", "zk:checks"]);
+      logActivity("Cek Link", "X (Twitter)", tw.title);
       const publicData = {
         title: tw.title,
         thumbnail: tw.thumbnail,
@@ -560,6 +569,8 @@ app.get('/api/formats', async (req, res) => {
         directStreamMap[480] = { url: tt.sdUrl, headers: { "User-Agent": "Mozilla/5.0" }, isNoWatermark: true, sizeBytes: 0 };
       }
       stats.totalChecks += 1;
+      if (UPSTASH_URL && UPSTASH_TOKEN) redisCmd(["INCR", "zk:checks"]);
+      logActivity("Cek Link", "TikTok", tt.title);
       const publicData = {
         title: tt.title,
         thumbnail: tt.thumbnail,
